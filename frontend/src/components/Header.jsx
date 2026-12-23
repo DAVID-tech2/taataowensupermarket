@@ -106,10 +106,10 @@ export default function Header() {
             className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-sm ring-1 ring-slate-200 group-hover:scale-105 transition"
           />
           <div className="leading-tight">
-            <div className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight">
+            <div className="font-extrabold text-slate-900 text-base sm:text-xl tracking-tight">
               Taata Owen
             </div>
-            <div className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#F68B1E]">
+            <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#F68B1E]">
               Supermarket
             </div>
           </div>
