@@ -481,7 +481,6 @@ export function StoreProvider({ children }) {
         await setDoc(
           doc(db, 'products', id),
           {
-            id,
             name: String(current.name || 'Product').slice(0, 200),
             category: String(current.category || 'supermarket-groceries'),
             price: Number(current.price) || 0,

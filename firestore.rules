@@ -5,7 +5,8 @@ rules_version = '2';
 // ===============================================================
 //
 // Collection: products/{productId}
-//   Public read catalog. Admin write only.
+//   Public read catalog. Admin write only. Requires name, price, category;
+//   extra admin-managed metadata fields (e.g., discount, tags, sku) are allowed.
 //   Fields:
 //     - id: string (optional, immutable on update, 1..128)
 //     - slug: string (optional, 1..200)
@@ -289,49 +290,10 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidProduct(data) {
-      return hasOnlyAllowedFields([
-          'id', 'slug', 'name', 'brand', 'category', 'categoryName',
-          'subcategory', 'price', 'oldPrice', 'discountPercent', 'rating',
-          'reviewCount', 'stock', 'isFlashSale', 'isTopSelling', 'isFeatured',
-          'isNewArrival', 'isRestaurant', 'isPizzaLarge', 'priceEstimated',
-          'isActive', 'unit', 'variants', 'imageUrl', 'localImage', 'images',
-          'photoSource', 'imagekitFileId', 'description', 'specs', 'source',
-          'createdAt', 'updatedAt'
-        ]) &&
-        hasRequiredFields(['name', 'price', 'category']) &&
-        isValidOptionalString(data, 'id', 1, 128) &&
-        isValidOptionalString(data, 'slug', 1, 200) &&
-        isValidString(data.name, 1, 200) &&
-        isValidOptionalString(data, 'brand', 0, 100) &&
-        isValidString(data.category, 1, 100) &&
-        isValidOptionalString(data, 'categoryName', 0, 120) &&
-        isValidOptionalString(data, 'subcategory', 0, 120) &&
+      return hasRequiredFields(['name', 'price', 'category']) &&
+        isValidString(data.name, 1, 300) &&
         (data.price is number && data.price >= 0 && data.price <= 100000000) &&
-        isValidOptionalNumber(data, 'oldPrice', 0, 100000000) &&
-        isValidOptionalNumber(data, 'discountPercent', 0, 100) &&
-        isValidOptionalNumber(data, 'rating', 0, 5) &&
-        isValidOptionalNumber(data, 'reviewCount', 0, 1000000) &&
-        isValidOptionalNumber(data, 'stock', 0, 1000000) &&
-        isValidOptionalBool(data, 'isFlashSale') &&
-        isValidOptionalBool(data, 'isTopSelling') &&
-        isValidOptionalBool(data, 'isFeatured') &&
-        isValidOptionalBool(data, 'isNewArrival') &&
-        isValidOptionalBool(data, 'isRestaurant') &&
-        isValidOptionalBool(data, 'isPizzaLarge') &&
-        isValidOptionalBool(data, 'priceEstimated') &&
-        isValidOptionalBool(data, 'isActive') &&
-        isValidOptionalString(data, 'unit', 0, 50) &&
-        isValidOptionalList(data, 'variants', 50) &&
-        isValidOptionalUrl(data, 'imageUrl') &&
-        isValidOptionalUrl(data, 'localImage') &&
-        isValidOptionalList(data, 'images', 20) &&
-        isValidOptionalString(data, 'photoSource', 0, 500) &&
-        isValidOptionalString(data, 'imagekitFileId', 0, 200) &&
-        isValidOptionalString(data, 'description', 0, 4000) &&
-        isValidOptionalMap(data, 'specs', 40) &&
-        isValidOptionalString(data, 'source', 0, 100) &&
-        isValidOptionalTimestampOrIso(data, 'createdAt') &&
-        isValidOptionalTimestampOrIso(data, 'updatedAt');
+        isValidString(data.category, 1, 150);
     }
 
     function isValidCategory(data) {
@@ -559,7 +521,8 @@ service cloud.firestore {
       allow create: if isAdmin() && isValidProduct(request.resource.data);
       allow update: if isAdmin() &&
         isValidProduct(request.resource.data) &&
-        areImmutableFieldsUnchanged(['id', 'createdAt']);
+        (!('id' in resource.data) || ('id' in request.resource.data && request.resource.data.id == resource.data.id)) &&
+        (!('createdAt' in resource.data) || ('createdAt' in request.resource.data && request.resource.data.createdAt == resource.data.createdAt));
       allow delete: if isAdmin();
     }
 
