@@ -146,7 +146,13 @@ export default function AdminPage() {
     setUploadingImg(true);
     try {
       const authRes = await fetch(`${API_BASE}/api/imagekit/auth`);
-      if (!authRes.ok) throw new Error('ImageKit auth endpoint unavailable');
+      if (!authRes.ok) {
+        const errBody = await authRes.json().catch(() => ({}));
+        throw new Error(
+          errBody.error ||
+            'ImageKit keys (IMAGEKIT_PUBLIC_KEY, IMAGEKIT_PRIVATE_KEY, IMAGEKIT_URL_ENDPOINT) need to be added in Render Environment Variables.'
+        );
+      }
       const authData = await authRes.json();
       const form = new FormData();
       form.append('file', file);
@@ -582,6 +588,31 @@ export default function AdminPage() {
                 <input required type="number" placeholder="Price (UGX)" value={editing.price} onChange={(e) => setEditing({ ...editing, price: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
                 <input type="number" placeholder="Old Price (UGX)" value={editing.oldPrice || ''} onChange={(e) => setEditing({ ...editing, oldPrice: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
                 <input required type="number" placeholder="Stock Qty" value={editing.stock} onChange={(e) => setEditing({ ...editing, stock: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
+                <input placeholder="Image URL (or upload below)" value={editing.imageUrl || editing.localImage || ''} onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value, localImage: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white sm:col-span-2" />
+                <input placeholder="Size / Unit (e.g. 1kg)" value={editing.unit || ''} onChange={(e) => setEditing({ ...editing, unit: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-lg cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{uploadingImg ? 'Uploading to ImageKit...' : 'Upload Product Photo'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleImageUploadToImageKit(e.target.files?.[0], (url) =>
+                        setEditing((prev) => ({ ...prev, imageUrl: url, localImage: url }))
+                      )
+                    }
+                  />
+                </label>
+                {(editing.imageUrl || editing.localImage) && (
+                  <img
+                    src={editing.imageUrl || editing.localImage}
+                    alt="Preview"
+                    className="h-12 w-12 rounded-lg object-contain border border-slate-300 bg-white p-0.5"
+                  />
+                )}
               </div>
               <div className="flex gap-2">
                 <button type="submit" className="bg-[#F68B1E] text-white font-bold px-5 py-2 rounded-lg">Save Product</button>
