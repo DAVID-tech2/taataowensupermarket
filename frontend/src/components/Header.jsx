@@ -6,6 +6,8 @@ import {
   User,
   HelpCircle,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Phone,
   MapPin,
   Package,
@@ -27,12 +29,31 @@ export default function Header() {
   const [acctOpen, setAcctOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [scrollRatio, setScrollRatio] = useState(0);
   const searchRef = useRef(null);
+  const catScrollRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const updateCatScroll = () => {
+    const el = catScrollRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(max > 4 && el.scrollLeft < max - 4);
+    setScrollRatio(max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0);
+  };
+
+  useEffect(() => {
+    updateCatScroll();
+    window.addEventListener('resize', updateCatScroll);
+    return () => window.removeEventListener('resize', updateCatScroll);
   }, []);
 
   const suggestions = useMemo(() => {
@@ -301,26 +322,70 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Horizontal single-line 11-category icon bar */}
-      <nav className="border-t border-slate-100 bg-white">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5">
-          {CATEGORIES.map((cat) => {
-            const active = location.pathname === `/category/${cat.slug}`;
-            return (
-              <Link
-                key={cat.slug}
-                to={`/category/${cat.slug}`}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition ${
-                  active
-                    ? 'bg-[#F68B1E] text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-orange-50 hover:text-[#F68B1E]'
-                }`}
+      {/* Horizontal single-line category icon bar with wordless scroll cues */}
+      <nav className="relative border-t border-slate-100 bg-white">
+        <div className="relative max-w-7xl mx-auto">
+          {/* Left fade + arrow */}
+          {canScrollLeft && (
+            <div className="absolute left-0 top-0 bottom-0 z-10 flex items-center bg-gradient-to-r from-white via-white/90 to-transparent pr-5 pl-1 pointer-events-none">
+              <button
+                type="button"
+                aria-label="Scroll categories left"
+                onClick={() => catScrollRef.current?.scrollBy({ left: -200, behavior: 'smooth' })}
+                className="pointer-events-auto w-6 h-6 rounded-full bg-white border border-sky-200 shadow-sm text-sky-600 flex items-center justify-center"
               >
-                <CategoryIcon name={cat.icon} className="w-3.5 h-3.5" />
-                <span>{cat.name}</span>
-              </Link>
-            );
-          })}
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
+          <div
+            ref={catScrollRef}
+            onScroll={updateCatScroll}
+            className="px-3 sm:px-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1.5 pr-10"
+          >
+            {CATEGORIES.map((cat) => {
+              const active = location.pathname === `/category/${cat.slug}` || (cat.slug === 'restaurant' && location.pathname === '/restaurant');
+              return (
+                <Link
+                  key={cat.slug}
+                  to={cat.slug === 'restaurant' ? '/restaurant' : `/category/${cat.slug}`}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition ${
+                    active
+                      ? 'bg-[#F68B1E] text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-orange-50 hover:text-[#F68B1E]'
+                  }`}
+                >
+                  <CategoryIcon name={cat.icon} className="w-3.5 h-3.5" />
+                  <span>{cat.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Right fade + gentle pulsing chevron (wordless cue that more categories exist) */}
+          {canScrollRight && (
+            <div className="absolute right-0 top-0 bottom-0 z-10 flex items-center bg-gradient-to-l from-white via-white/95 to-transparent pl-7 pr-1.5 pointer-events-none">
+              <button
+                type="button"
+                aria-label="Scroll categories right"
+                onClick={() => catScrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' })}
+                className="pointer-events-auto w-6 h-6 rounded-full bg-sky-50 border border-sky-300 shadow-sm text-sky-600 flex items-center justify-center animate-pulse"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
+          {/* Minimal 2px scroll progress track */}
+          {(canScrollLeft || canScrollRight) && (
+            <div className="h-[2px] w-full bg-slate-100 overflow-hidden md:hidden">
+              <div
+                className="h-full w-1/3 bg-sky-400 rounded-full transition-transform duration-150"
+                style={{ transform: `translateX(${scrollRatio * 200}%)` }}
+              />
+            </div>
+          )}
         </div>
       </nav>
     </header>
