@@ -751,9 +751,9 @@
       "Cappuccino",
       "Cafe Latte"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-hot-coffee_gC26V_IYH.jpg",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/hot-coffee-cup_7xtQyitIB.jpg",
     "localImage": "/restaurant/rest-coffee.jpg",
-    "imagekitFileId": "6b2bf716ead997d09adeaad8",
+    "imagekitFileId": "6b2bf83fead997d09ae3b86d",
     "description": "Freshly brewed aromatic Ugandan coffee served hot 24/7.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -764,8 +764,8 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:30:15.281Z",
-    "photoSource": "real-coffee:Thai Coffee",
+    "updatedAt": "2026-12-23T16:35:12.790Z",
+    "photoSource": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=85",
     "isFeatured": false,
     "isNewArrival": false
   },
