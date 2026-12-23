@@ -115,8 +115,8 @@ export default function CheckoutPage() {
   const merchantCode = useMemo(() => {
     if (session?.merchantCode) return session.merchantCode;
     return network === 'AIRTEL'
-      ? settings.airtelMerchantCode || '6543210'
-      : settings.mtnMerchantCode || '123456';
+      ? settings.airtelMerchantCode
+      : settings.mtnMerchantCode;
   }, [session?.merchantCode, network, settings]);
 
   const handleStep1Submit = async (e) => {

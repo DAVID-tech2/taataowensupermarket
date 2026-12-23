@@ -72,19 +72,8 @@ export default function AdminPage() {
     return () => clearInterval(id);
   }, []);
 
-  // Merge backend orders with local demo orders so UI is immediately useful
-  const allOrders = backendOrders.length > 0 ? backendOrders : orders.map((o) => ({
-    orderId: o.orderRef,
-    customerName: o.customerName,
-    payerPhone: o.customerPhone,
-    deliveryLocation: o.address?.zone || o.address?.landmark || 'Pickup',
-    totalAmount: o.amountPayable,
-    network: o.paymentMethod?.includes('AIRTEL') ? 'AIRTEL' : 'MTN',
-    paymentStatus: o.paymentStatus === 'PAID' ? 'paid' : 'pending_payment',
-    fulfillmentStatus: (o.status || 'unfulfilled').toLowerCase(),
-    txnId: o.transactionId || '',
-    createdAt: o.createdAt,
-  }));
+  // Strictly live backend orders & reconciliation data
+  const allOrders = backendOrders;
 
   const isBridgeOnline = useMemo(() => {
     const last = macrodroid.lastPingAt || macrodroid.lastSmsAt;

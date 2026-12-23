@@ -13,12 +13,10 @@ function normalizeUGPhone(phone = '') {
 
 function verifyWebhookSecret(req, envKey) {
   const configured = process.env[envKey];
-  if (!configured) return true; // In sandbox/local demo mode when secret is unset
-  const header = req.headers['x-webhook-secret'] || req.headers['x-signature'] || '';
-  return crypto.timingSafeEqual(
-    Buffer.from(String(header).padEnd(configured.length, ' ')),
-    Buffer.from(configured)
-  );
+  if (!configured) return false; // Fail closed in production when secret is missing
+  const header = String(req.headers['x-webhook-secret'] || req.headers['x-signature'] || '');
+  if (header.length !== configured.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(header), Buffer.from(configured));
 }
 
 /**
@@ -125,11 +123,9 @@ router.post('/initiate', async (req, res) => {
     // MTN MoMo automated Request-to-Pay
     if (method === 'MTN_MOMO') {
       if (!process.env.MTN_MOMO_SUBSCRIPTION_KEY || !process.env.MTN_MOMO_API_USER) {
-        return res.json({
-          ok: true,
-          mode: 'sandbox_simulated',
-          message: 'MTN MoMo API credentials not configured yet. Prompt simulated cleanly.',
-          payment: record,
+        return res.status(503).json({
+          ok: false,
+          error: 'MTN MoMo API credentials are not configured. Use Merchant Code checkout instead.',
         });
       }
       const token = await getMtnAccessToken();
@@ -162,11 +158,9 @@ router.post('/initiate', async (req, res) => {
     // Airtel Money automated push collection
     if (method === 'AIRTEL_MONEY') {
       if (!process.env.AIRTEL_CLIENT_ID || !process.env.AIRTEL_CLIENT_SECRET) {
-        return res.json({
-          ok: true,
-          mode: 'sandbox_simulated',
-          message: 'Airtel Money API credentials not configured yet. Prompt simulated cleanly.',
-          payment: record,
+        return res.status(503).json({
+          ok: false,
+          error: 'Airtel Money API credentials are not configured. Use Merchant Code checkout instead.',
         });
       }
       const token = await getAirtelAccessToken();

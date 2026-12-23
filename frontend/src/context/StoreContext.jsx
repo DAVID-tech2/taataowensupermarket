@@ -29,10 +29,20 @@ export function StoreProvider({ children }) {
   const [coupons, setCoupons] = useState(() => loadLS('tos_coupons', DEFAULT_COUPONS));
   const [settings, setSettings] = useState(() => {
     const saved = loadLS('tos_settings', STORE_INFO);
-    if (!saved || saved.phone === '+256700000000' || saved.whatsapp === '256700000000') {
-      return { ...STORE_INFO, ...saved, phone: STORE_INFO.phone, whatsapp: STORE_INFO.whatsapp };
-    }
-    return saved;
+    return {
+      ...STORE_INFO,
+      ...saved,
+      phone: saved?.phone && saved.phone !== '+256700000000' ? saved.phone : STORE_INFO.phone,
+      whatsapp: saved?.whatsapp && saved.whatsapp !== '256700000000' ? saved.whatsapp : STORE_INFO.whatsapp,
+      mtnMerchantCode:
+        saved?.mtnMerchantCode && saved.mtnMerchantCode !== '123456'
+          ? saved.mtnMerchantCode
+          : STORE_INFO.mtnMerchantCode,
+      airtelMerchantCode:
+        saved?.airtelMerchantCode && saved.airtelMerchantCode !== '654321'
+          ? saved.airtelMerchantCode
+          : STORE_INFO.airtelMerchantCode,
+    };
   });
   const [flashSaleEndsAt, setFlashSaleEndsAt] = useState(() => {
     const saved = loadLS('tos_flash_end', null);
@@ -50,8 +60,8 @@ export function StoreProvider({ children }) {
   const [appliedCoupon, setAppliedCoupon] = useState(() => loadLS('tos_coupon', null));
   const [toast, setToast] = useState(null);
 
-  // Auth state (works with Firebase Auth when configured + seamless demo mode locally)
-  const [user, setUser] = useState(() => loadLS('tos_user', null));
+  // Auth state — strictly Firebase Authentication
+  const [user, setUser] = useState(null);
 
   // Persist to localStorage
   useEffect(() => localStorage.setItem('tos_products', JSON.stringify(products)), [products]);
@@ -65,9 +75,6 @@ export function StoreProvider({ children }) {
   useEffect(() => localStorage.setItem('tos_reviews', JSON.stringify(reviews)), [reviews]);
   useEffect(() => localStorage.setItem('tos_addresses', JSON.stringify(addresses)), [addresses]);
   useEffect(() => localStorage.setItem('tos_coupon', JSON.stringify(appliedCoupon)), [appliedCoupon]);
-  useEffect(() => {
-    if (!isFirebaseConfigured) localStorage.setItem('tos_user', JSON.stringify(user));
-  }, [user]);
 
   // Listen to Firebase Auth if configured
   useEffect(() => {
@@ -230,44 +237,37 @@ export function StoreProvider({ children }) {
     setOrders((prev) => prev.map((o) => (o.orderRef === orderRef ? { ...o, ...patch } : o)));
   };
 
-  // Auth helpers
-  const login = async (email, password, demoRole = 'customer') => {
-    if (isFirebaseConfigured && auth) {
-      await signInWithEmailAndPassword(auth, email, password);
-      showToast('Signed in successfully!');
-      return;
+  // Auth helpers — strictly production Firebase Authentication (no demo fallback)
+  const login = async (email, password) => {
+    if (!isFirebaseConfigured || !auth) {
+      throw new Error('Firebase Authentication is not configured.');
     }
-    const isAdminEmail = email?.trim().toLowerCase() === 'admin@taataowen.com';
-    setUser({
-      uid: `demo-${Date.now()}`,
-      email,
-      name: email.split('@')[0],
-      role: isAdminEmail ? 'admin' : demoRole,
-    });
-    showToast(`Signed in (${isAdminEmail ? 'admin' : demoRole})`);
+    await signInWithEmailAndPassword(auth, email, password);
+    showToast('Signed in successfully!');
   };
 
   const register = async (name, email, password) => {
-    if (isFirebaseConfigured && auth) {
-      const cred = await createUserWithEmailAndPassword(auth, email, password);
-      try {
-        await setDoc(doc(db, 'users', cred.user.uid), { name, email, role: 'customer', createdAt: new Date().toISOString() });
-      } catch {}
-      showToast('Account created!');
-      return;
+    if (!isFirebaseConfigured || !auth) {
+      throw new Error('Firebase Authentication is not configured.');
     }
-    setUser({ uid: `demo-${Date.now()}`, email, name, role: 'customer' });
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    try {
+      await setDoc(doc(db, 'users', cred.user.uid), {
+        name,
+        email,
+        role: 'customer',
+        createdAt: new Date().toISOString(),
+      });
+    } catch {}
     showToast('Account created!');
   };
 
   const loginWithGoogle = async () => {
-    if (isFirebaseConfigured && auth && googleProvider) {
-      await signInWithPopup(auth, googleProvider);
-      showToast('Signed in with Google!');
-      return;
+    if (!isFirebaseConfigured || !auth || !googleProvider) {
+      throw new Error('Google Sign-In is not configured.');
     }
-    setUser({ uid: 'demo-google', email: 'shopper@taataowen.ug', name: 'Owen Shopper', role: 'customer' });
-    showToast('Signed in with Google (Demo Mode)');
+    await signInWithPopup(auth, googleProvider);
+    showToast('Signed in with Google!');
   };
 
   const logout = async () => {
