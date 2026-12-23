@@ -15,6 +15,8 @@ import {
   WifiOff,
   Link2,
   ShieldAlert,
+  Image as ImageIcon,
+  Upload,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { API_BASE, CATEGORIES, buildWhatsappLink, formatUGX } from '../lib/constants';
@@ -37,8 +39,14 @@ export default function AdminPage() {
     pizzaPromoMode,
     setPizzaPromoMode,
     isPizzaPromoActive,
+    banners,
+    saveBanner,
+    deleteBanner,
   } = useStore();
   const [prodFilter, setProdFilter] = useState('all'); // 'all' | 'restaurant' | 'estimated'
+  const [prodCat, setProdCat] = useState('all');
+  const [editingBanner, setEditingBanner] = useState(null);
+  const [uploadingImg, setUploadingImg] = useState(false);
 
   const isAdmin = Boolean(user) && (user.role === 'admin' || user.hasAdminClaim === true);
 
@@ -125,9 +133,40 @@ export default function AdminPage() {
     let list = products;
     if (prodFilter === 'restaurant') list = list.filter((p) => p.category === 'restaurant' || p.isRestaurant);
     if (prodFilter === 'estimated') list = list.filter((p) => Boolean(p.priceEstimated));
+    if (prodCat !== 'all') list = list.filter((p) => p.category === prodCat);
     if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q));
-    return list.slice(0, 60);
-  }, [products, prodSearch, prodFilter]);
+    return list; // Show ALL matching products — never hide items!
+  }, [products, prodSearch, prodFilter, prodCat]);
+
+  const handleImageUploadToImageKit = async (file, onDone) => {
+    if (!file) return;
+    setUploadingImg(true);
+    try {
+      const authRes = await fetch(`${API_BASE}/api/imagekit/auth`);
+      if (!authRes.ok) throw new Error('ImageKit auth endpoint unavailable');
+      const authData = await authRes.json();
+      const form = new FormData();
+      form.append('file', file);
+      form.append('fileName', file.name || `banner-${Date.now()}.jpg`);
+      form.append('publicKey', import.meta.env.VITE_IMAGEKIT_PUBLIC_KEY || '');
+      form.append('signature', authData.signature);
+      form.append('expire', String(authData.expire));
+      form.append('token', authData.token);
+      form.append('folder', '/taata-owen-banners');
+      const upRes = await fetch('https://upload.imagekit.io/api/v1/files/upload', {
+        method: 'POST',
+        body: form,
+      });
+      const upJson = await upRes.json();
+      if (!upRes.ok || !upJson.url) throw new Error(upJson.message || 'Upload failed');
+      onDone(upJson.url);
+      showToast('Photo uploaded to ImageKit!');
+    } catch (err) {
+      showToast(`Upload failed: ${err.message}`, 'error');
+    } finally {
+      setUploadingImg(false);
+    }
+  };
 
   const adminPost = async (url, body) => {
     const headers = { 'Content-Type': 'application/json' };
@@ -244,7 +283,8 @@ export default function AdminPage() {
             { id: 'unfinished', label: `Unfinished (${unfinishedOrders.length})` },
             { id: 'late_reviews', label: `Late Reviews (${lateReviewOrders.length})` },
             { id: 'unmatched', label: `Unmatched (${unresolvedReceipts.length})` },
-            { id: 'products', label: 'Products', icon: Package },
+            { id: 'products', label: `Products (${products.length})`, icon: Package },
+            { id: 'banners', label: `Banners (${banners.length})`, icon: ImageIcon },
             { id: 'promos', label: 'Coupons', icon: Tag },
             { id: 'settings', label: 'Settings', icon: Settings },
           ].map((t) => (
@@ -491,6 +531,19 @@ export default function AdminPage() {
                   {f.label}
                 </button>
               ))}
+              <select
+                value={prodCat}
+                onChange={(e) => setProdCat(e.target.value)}
+                className="rounded-full border border-slate-300 px-3 py-1.5 text-xs bg-white font-semibold"
+              >
+                <option value="all">All Categories ({products.length})</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.slug} value={c.slug}>{c.fullName}</option>
+                ))}
+              </select>
+              <span className="text-xs text-slate-500 font-semibold">
+                Showing {filteredProducts.length} of {products.length}
+              </span>
             </div>
             <button
               onClick={() =>
@@ -600,6 +653,103 @@ export default function AdminPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {/* HERO BANNERS MANAGER (Live Firestore + ImageKit Upload) */}
+      {tab === 'banners' && (
+        <div className="bg-white rounded-2xl p-5 shadow-card border border-slate-100 space-y-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-extrabold text-slate-900 text-base">Hero Section Banners</h2>
+              <p className="text-slate-500">Upload or replace homepage hero slides — syncs live to every phone &amp; browser.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setEditingBanner({
+                  eyebrow: 'SPECIAL PROMO • JINJA & BUSOGA',
+                  title: '',
+                  subtitle: '',
+                  cta: 'Shop Now',
+                  link: '/category/supermarket-groceries',
+                  gradient: 'from-[#0C4A6E] via-[#0369A1] to-[#0284C7]',
+                  image: '',
+                  order: banners.length + 1,
+                })
+              }
+              className="inline-flex items-center gap-1.5 bg-[#F68B1E] hover:bg-[#E0780E] text-white font-bold px-4 py-2 rounded-xl"
+            >
+              <Plus className="w-4 h-4" /> Add Banner
+            </button>
+          </div>
+
+          {editingBanner && (
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                await saveBanner(editingBanner);
+                setEditingBanner(null);
+              }}
+              className="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-3"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input required placeholder="Banner Title" value={editingBanner.title} onChange={(e) => setEditingBanner({ ...editingBanner, title: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
+                <input placeholder="Top Eyebrow Badge (e.g. FLASH SALES • JINJA)" value={editingBanner.eyebrow} onChange={(e) => setEditingBanner({ ...editingBanner, eyebrow: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
+                <input placeholder="Subtitle" value={editingBanner.subtitle} onChange={(e) => setEditingBanner({ ...editingBanner, subtitle: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white sm:col-span-2" />
+                <input placeholder="Button Label (e.g. Shop Now)" value={editingBanner.cta} onChange={(e) => setEditingBanner({ ...editingBanner, cta: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
+                <input placeholder="Link URL (e.g. /restaurant)" value={editingBanner.link} onChange={(e) => setEditingBanner({ ...editingBanner, link: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
+                <input placeholder="Image URL (or upload below)" value={editingBanner.image} onChange={(e) => setEditingBanner({ ...editingBanner, image: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
+                <input type="number" placeholder="Order (1, 2, 3...)" value={editingBanner.order} onChange={(e) => setEditingBanner({ ...editingBanner, order: Number(e.target.value) })} className="rounded-lg border border-slate-300 px-3 py-2 bg-white" />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-lg cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{uploadingImg ? 'Uploading to ImageKit...' : 'Upload Banner Image'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleImageUploadToImageKit(e.target.files?.[0], (url) =>
+                        setEditingBanner((prev) => ({ ...prev, image: url }))
+                      )
+                    }
+                  />
+                </label>
+                {editingBanner.image && (
+                  <img src={editingBanner.image} alt="Preview" className="h-12 w-12 rounded-lg object-cover border border-slate-300 bg-white" />
+                )}
+              </div>
+
+              <div className="flex gap-2">
+                <button type="submit" disabled={uploadingImg} className="bg-[#F68B1E] text-white font-bold px-5 py-2 rounded-lg">Save Banner Live</button>
+                <button type="button" onClick={() => setEditingBanner(null)} className="border border-slate-300 bg-white px-4 py-2 rounded-lg">Cancel</button>
+              </div>
+            </form>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {banners.map((b) => (
+              <div key={b.id} className="border border-slate-200 rounded-xl p-3 flex items-center gap-3 bg-slate-50/50">
+                {b.image ? (
+                  <img src={b.image} alt={b.title} className="w-16 h-16 rounded-lg object-cover bg-white border border-slate-200 shrink-0" />
+                ) : (
+                  <div className={`w-16 h-16 rounded-lg bg-gradient-to-br ${b.gradient || 'from-orange-500 to-amber-500'} shrink-0`} />
+                )}
+                <div className="flex-1 min-w-0">
+                  <div className="text-[10px] font-bold uppercase text-sky-700 truncate">{b.eyebrow}</div>
+                  <div className="font-extrabold text-slate-900 truncate">{b.title}</div>
+                  <div className="text-[11px] text-slate-500 truncate">{b.link}</div>
+                </div>
+                <div className="flex flex-col gap-1 shrink-0">
+                  <button onClick={() => setEditingBanner(b)} className="text-[#F68B1E] font-bold hover:underline">Edit</button>
+                  <button onClick={() => deleteBanner(b.id)} className="text-red-500 hover:text-red-700">Delete</button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

@@ -76,7 +76,7 @@ export default function HomePage() {
           <div className={`absolute inset-0 bg-gradient-to-r ${activeBanner?.gradient || 'from-[#F68B1E] to-[#c94e0c]'} transition-all duration-500`} />
           <div className="relative z-10 p-6 sm:p-10 max-w-xl text-white">
             <span className="inline-block bg-black/25 backdrop-blur-sm text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full mb-3">
-              {activeBanner?.eyebrow}
+              {activeBanner?.eyebrow || activeBanner?.badge}
             </span>
             <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
               {activeBanner?.title}
@@ -86,10 +86,10 @@ export default function HomePage() {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <Link
-                to={activeBanner?.link || '/search'}
+                to={activeBanner?.link || activeBanner?.linkUrl || '/search'}
                 className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full transition shadow-lg"
               >
-                {activeBanner?.cta || 'Shop Now'} →
+                {activeBanner?.cta || activeBanner?.ctaText || 'Shop Now'} →
               </Link>
               <Link
                 to="/track-order"
@@ -100,9 +100,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {activeBanner?.image && (
+          {(activeBanner?.image || activeBanner?.imageUrl) && (
             <img
-              src={activeBanner.image}
+              src={activeBanner.image || activeBanner.imageUrl}
               alt="Featured"
               className="hidden md:block absolute right-8 bottom-4 w-52 h-52 object-contain rounded-2xl bg-white/95 p-3 shadow-2xl rotate-2"
             />

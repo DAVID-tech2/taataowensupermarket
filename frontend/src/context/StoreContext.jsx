@@ -404,6 +404,79 @@ export function StoreProvider({ children }) {
     return () => unsub();
   }, []);
 
+  // Live real-time sync for Hero Banners from Cloud Firestore
+  useEffect(() => {
+    if (!isFirebaseConfigured || !db) return;
+    const unsub = onSnapshot(
+      collection(db, 'banners'),
+      (snap) => {
+        if (snap.empty) return;
+        const remote = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((b) => b.isActive !== false)
+          .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+        if (remote.length > 0) setBanners(remote);
+      },
+      (err) => console.warn('[Firestore banners listener]', err.message)
+    );
+    return () => unsub();
+  }, []);
+
+  const saveBanner = async (banner) => {
+    const id = banner.id || `banner-${Date.now()}`;
+    const clean = {
+      id,
+      eyebrow: String(banner.eyebrow || '').slice(0, 80),
+      title: String(banner.title || 'Taata Owen Supermarket').slice(0, 150),
+      subtitle: String(banner.subtitle || '').slice(0, 300),
+      cta: String(banner.cta || 'Shop Now').slice(0, 60),
+      link: String(banner.link || '/search').slice(0, 200),
+      gradient: banner.gradient || 'from-[#F68B1E] via-[#ea760e] to-[#c94e0c]',
+      image: banner.image || '',
+      imageUrl: banner.image || 'https://taataowensupermarket.web.app/logo.jpg',
+      order: Number(banner.order) || 1,
+      isActive: true,
+      updatedAt: new Date().toISOString(),
+    };
+    setBanners((prev) => {
+      const exists = prev.some((b) => b.id === id);
+      return exists ? prev.map((b) => (b.id === id ? clean : b)) : [...prev, clean];
+    });
+    if (isFirebaseConfigured && db) {
+      try {
+        await setDoc(doc(db, 'banners', id), {
+          id,
+          title: clean.title,
+          subtitle: clean.subtitle,
+          imageUrl: clean.imageUrl,
+          linkUrl: clean.link,
+          ctaText: clean.cta,
+          badge: clean.eyebrow,
+          order: clean.order,
+          isActive: true,
+          updatedAt: clean.updatedAt,
+        }, { merge: true });
+        showToast('Banner saved live (all devices updated)!');
+      } catch (err) {
+        showToast(`Banner sync failed: ${err.message}`, 'error');
+      }
+    } else {
+      showToast('Banner saved!');
+    }
+  };
+
+  const deleteBanner = async (id) => {
+    setBanners((prev) => prev.filter((b) => b.id !== id));
+    if (isFirebaseConfigured && db) {
+      try {
+        await setDoc(doc(db, 'banners', id), { isActive: false, updatedAt: new Date().toISOString() }, { merge: true });
+        showToast('Banner removed globally!');
+      } catch (err) {
+        showToast(`Banner delete error: ${err.message}`, 'error');
+      }
+    }
+  };
+
   // Admin catalog helpers — persist straight to Cloud Firestore so ALL devices update live
   const upsertProduct = async (prod) => {
     const id = prod.id || `prod-${Date.now()}`;
@@ -506,6 +579,8 @@ export function StoreProvider({ children }) {
     isPizzaPromoActive,
     banners,
     setBanners,
+    saveBanner,
+    deleteBanner,
     coupons,
     setCoupons,
     settings,
