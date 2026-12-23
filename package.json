@@ -1,0 +1,10 @@
+{
+  "name": "taata-owen-supermarket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root Render launcher forwarding to ./backend",
+  "scripts": {
+    "build": "npm --prefix backend install",
+    "start": "npm --prefix backend start"
+  }
+}
