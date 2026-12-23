@@ -49,21 +49,35 @@ export default function AdminPage() {
   const [unmatched, setUnmatched] = useState([]);
   const [macrodroid, setMacrodroid] = useState({ lastPingAt: null, lastSmsAt: null });
   const [linkOrderMap, setLinkOrderMap] = useState({});
+  const [apiError, setApiError] = useState('');
 
   const fetchAdminDashboard = async () => {
     try {
+      setApiError('');
       const headers = {};
       if (isFirebaseConfigured && auth?.currentUser) {
-        const idToken = await auth.currentUser.getIdToken();
+        const idToken = await auth.currentUser.getIdToken(true);
         headers.Authorization = `Bearer ${idToken}`;
       }
       const res = await fetch(`${API_BASE}/api/admin/dashboard`, { headers });
-      if (!res.ok) return;
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        setApiError(
+          res.status === 403
+            ? 'Signed in, but your Firebase account is missing the custom claim admin: true. Grant it once via Firebase Admin SDK, then sign out and back in.'
+            : res.status === 401
+            ? 'Admin session expired or missing. Please sign in again at /account.'
+            : errData.error || `Backend returned HTTP ${res.status}`
+        );
+        return;
+      }
       const data = await res.json();
       setBackendOrders(data.orders || []);
       setUnmatched(data.unmatched || []);
       if (data.macrodroid) setMacrodroid(data.macrodroid);
-    } catch {}
+    } catch {
+      setApiError('Could not reach Render backend API. Check your internet connection.');
+    }
   };
 
   useEffect(() => {
@@ -243,6 +257,12 @@ export default function AdminPage() {
       </div>
 
       {/* KPI Strip */}
+      {apiError && (
+        <div className="rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 text-xs text-amber-900 flex items-center gap-2 font-medium">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>{apiError}</span>
+        </div>
+      )}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
           <div className="text-xs text-slate-500">Confirmed Paid Sales</div>

@@ -84,16 +84,24 @@ export function StoreProvider({ children }) {
         setUser(null);
         return;
       }
-      let role = fbUser.email?.toLowerCase() === 'admin@taataowen.com' ? 'admin' : 'customer';
+      let hasAdminClaim = false;
       try {
-        const snap = await getDoc(doc(db, 'users', fbUser.uid));
-        if (snap.exists() && snap.data().role) role = snap.data().role;
+        const tokenResult = await fbUser.getIdTokenResult();
+        hasAdminClaim = tokenResult.claims?.admin === true;
       } catch {}
+      let role = hasAdminClaim ? 'admin' : 'customer';
+      if (!hasAdminClaim) {
+        try {
+          const snap = await getDoc(doc(db, 'users', fbUser.uid));
+          if (snap.exists() && snap.data().role === 'admin') role = 'admin';
+        } catch {}
+      }
       setUser({
         uid: fbUser.uid,
         email: fbUser.email,
         name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Customer',
         role,
+        hasAdminClaim,
       });
     });
     return () => unsub();

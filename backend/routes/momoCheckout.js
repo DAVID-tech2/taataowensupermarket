@@ -113,11 +113,11 @@ export function createMomoCheckoutRouter({ db, firebaseAuth, seedProducts = [] }
         items,
       } = req.body || {};
 
-      if (!customerName || !String(customerName).trim()) {
-        return res.status(400).json({ error: 'Customer name is required.' });
+      if (!customerName || !String(customerName).trim() || String(customerName).trim().length > 100) {
+        return res.status(400).json({ error: 'Customer name is required (max 100 chars).' });
       }
-      if (!deliveryLocation || !String(deliveryLocation).trim()) {
-        return res.status(400).json({ error: 'Delivery location is required.' });
+      if (!deliveryLocation || !String(deliveryLocation).trim() || String(deliveryLocation).trim().length > 250) {
+        return res.status(400).json({ error: 'Delivery location is required (max 250 chars).' });
       }
       if (!['MTN', 'AIRTEL'].includes(String(network).toUpperCase())) {
         return res.status(400).json({ error: 'Network must be MTN or AIRTEL.' });
@@ -309,7 +309,7 @@ export function createMomoCheckoutRouter({ db, firebaseAuth, seedProducts = [] }
         { merge: true }
       );
     }
-    await db.collection('admin_audit_logs').doc(`audit-${Date.now()}`).set({
+    await db.collection('admin_audit_logs').doc(`audit-${crypto.randomUUID()}`).set({
       action: 'MARK_ORDER_PAID',
       orderId,
       txnId: String(txnId),
@@ -336,7 +336,7 @@ export function createMomoCheckoutRouter({ db, firebaseAuth, seedProducts = [] }
     if (!snap.exists) return res.status(404).json({ error: 'Order not found.' });
 
     await orderRef.update({ fulfillmentStatus, updatedAt: nowIso });
-    await db.collection('admin_audit_logs').doc(`audit-${Date.now()}`).set({
+    await db.collection('admin_audit_logs').doc(`audit-${crypto.randomUUID()}`).set({
       action: 'UPDATE_FULFILLMENT',
       orderId,
       fulfillmentStatus,
@@ -385,7 +385,7 @@ export function createMomoCheckoutRouter({ db, firebaseAuth, seedProducts = [] }
       resolvedAt: nowIso,
       resolutionMethod: 'ADMIN_UNMATCHED_LINK',
     });
-    await db.collection('admin_audit_logs').doc(`audit-${Date.now()}`).set({
+    await db.collection('admin_audit_logs').doc(`audit-${crypto.randomUUID()}`).set({
       action: 'LINK_UNMATCHED_PAYMENT',
       networkScopedTxnId,
       orderId,
