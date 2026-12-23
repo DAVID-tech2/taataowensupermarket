@@ -34,15 +34,27 @@ export default function AskOwenWidget() {
         products: [],
       };
     }
-    if (/deliver|fee|boda|pickup/.test(lower)) {
+    if (/airtel/.test(lower) && /fee|tariff|charge|free|pay|how|code/.test(lower)) {
       return {
-        text: 'At checkout you pay ONLY for the products. Delivery fees are agreed with our support team via call/WhatsApp after your order is placed. In-store pickup is FREE!',
+        text: `Airtel Money Pay is 100% free of network fees (0% charge). Dial *185*9*${settings.airtelMerchantCode}*AMOUNT# and enter the 5-digit reference shown at checkout.`,
         products: [],
       };
     }
-    if (/pay|momo|mtn|airtel|merchant|code|cash/.test(lower)) {
+    if (/mtn|momo/.test(lower) && /fee|tariff|charge|pay|how|code/.test(lower)) {
       return {
-        text: `Pay with MTN MoMo (Code: ${settings.mtnMerchantCode}, dial *165*3#), Airtel Money (Code: ${settings.airtelMerchantCode}, dial *185*9#), Cash on Delivery, or WhatsApp Order!`,
+        text: `For MTN MoMoPay, standard MTN sending tariffs apply. Dial *165*3#, select Pay with MoMoPay, enter Merchant Code ${settings.mtnMerchantCode}, the exact UGX amount, and your PIN.`,
+        products: [],
+      };
+    }
+    if (/deliver|fee|boda|pickup/.test(lower)) {
+      return {
+        text: `At checkout you pay ONLY for the products. Delivery fees are agreed with our support team (${settings.phone}) via call/WhatsApp after your order is placed. In-store pickup is FREE!`,
+        products: [],
+      };
+    }
+    if (/hour|open|close|location|where|address/.test(lower)) {
+      return {
+        text: `Taata Owen Supermarket delivers across Kampala & Mukono and is open daily: ${settings.hours}. Call or WhatsApp ${settings.phone}!`,
         products: [],
       };
     }
@@ -83,7 +95,10 @@ export default function AskOwenWidget() {
       const res = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: trimmed }),
+        body: JSON.stringify({
+          message: trimmed,
+          history: messages.slice(-6).map((m) => ({ role: m.role, text: m.text })),
+        }),
       });
       if (!res.ok) throw new Error('API unavailable');
       const data = await res.json();

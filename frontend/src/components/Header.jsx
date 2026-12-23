@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
@@ -26,7 +26,14 @@ export default function Header() {
   const [showSuggest, setShowSuggest] = useState(false);
   const [acctOpen, setAcctOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const searchRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const suggestions = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -54,8 +61,12 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-sky-100 no-print">
-      {/* Top utility strip — rich sky-blue gradient */}
-      <div className="bg-gradient-to-r from-[#0C4A6E] via-[#0369A1] to-[#0284C7] text-white text-xs">
+      {/* Top utility strip — smoothly hides on scroll down */}
+      <div
+        className={`bg-gradient-to-r from-[#0C4A6E] via-[#0369A1] to-[#0284C7] text-white text-xs transition-all duration-300 overflow-hidden ${
+          scrolled ? 'max-h-0 opacity-0' : 'max-h-10 opacity-100'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-3 sm:px-4 h-8 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 sm:gap-5 overflow-hidden">
             <a
