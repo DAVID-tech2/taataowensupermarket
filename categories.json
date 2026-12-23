@@ -1,0 +1,618 @@
+{
+  "source": "https://www.jumia.ug/",
+  "excluded": ["Phones & Tablets", "Gaming", "China Mall (Chinatown)", "Computing"],
+  "categories": [
+    {
+      "name": "Electronics",
+      "slug": "electronics",
+      "url": "https://www.jumia.ug/electronics/",
+      "groups": [
+        {
+          "name": "Televisions & Video",
+          "url": "https://www.jumia.ug/televisions/",
+          "subcategories": [
+            { "name": "Smart TVs", "url": "https://www.jumia.ug/smart-tvs/" },
+            { "name": "Plasma TVs", "url": "https://www.jumia.ug/plasma-tvs/" },
+            { "name": "Digital TVs", "url": "https://www.jumia.ug/digital-tvs/" },
+            { "name": "Large TVs", "url": "https://www.jumia.ug/category-url-en-wide-screen-tv/" },
+            { "name": "LED & LCD TVs", "url": "https://www.jumia.ug/led-lcd-tvs/" },
+            { "name": "32 Inch TVs", "url": "https://www.jumia.ug/televisions/?display_size=32" },
+            { "name": "43 Inch TVs", "url": "https://www.jumia.ug/televisions/?display_size=40--43--43.0--40.0" },
+            { "name": "50 Inch TVs", "url": "https://www.jumia.ug/electronic-television-video/?q=50+inch+tv&shipped_from=country_local" },
+            { "name": "55 Inch TVs", "url": "https://www.jumia.ug/electronic-television-video/?q=55+inch+tv&shipped_from=country_local" },
+            { "name": "65 Inches & Above", "url": "https://www.jumia.ug/electronic-television-video/?q=65+inch+tv&shipped_from=country_local" }
+          ]
+        },
+        {
+          "name": "Camera & Photos",
+          "url": "https://www.jumia.ug/electronics-camera-photo/",
+          "subcategories": [
+            { "name": "Binoculars & Scopes", "url": "https://www.jumia.ug/electronics-camera-binoculars-scopes/" },
+            { "name": "Projectors", "url": "https://www.jumia.ug/photo-projectors/" },
+            { "name": "Camera Supports & Stabilizers", "url": "https://www.jumia.ug/camera-supports-stabilizers/" },
+            { "name": "CCTV & Video Surveillance", "url": "https://www.jumia.ug/surveillance-camera/" }
+          ]
+        },
+        {
+          "name": "Portable Audio",
+          "url": "https://www.jumia.ug/catalog/?q=portable+audio",
+          "subcategories": [
+            { "name": "Bluetooth Speakers", "url": "https://www.jumia.ug/mobile-phone-portable-audio-speakers/" },
+            { "name": "Party Speakers", "url": "https://www.jumia.ug/bluetooth-speakers/" }
+          ]
+        },
+        {
+          "name": "Sound Systems",
+          "url": "https://www.jumia.ug/catalog/?q=sound+systems",
+          "subcategories": [
+            { "name": "Sound Bars", "url": "https://www.jumia.ug/home-theatre-systems-sound-bars/" },
+            { "name": "Home Theatre Systems", "url": "https://www.jumia.ug/home-theatre/" },
+            { "name": "Subwoofers", "url": "https://www.jumia.ug/home-audio-speakers/" }
+          ]
+        },
+        {
+          "name": "TV Accessories",
+          "url": "https://www.jumia.ug/electronic-accessories-supplies/",
+          "subcategories": [
+            { "name": "TV Mounts", "url": "https://www.jumia.ug/tv-ceiling-wall-mounts/" },
+            { "name": "TV Stands", "url": "https://www.jumia.ug/game-recreation-room-tv-furniture/" },
+            { "name": "HDMI Cables", "url": "https://www.jumia.ug/video-hdmi-cables/" },
+            { "name": "Remote Controls", "url": "https://www.jumia.ug/remote-controls/" }
+          ]
+        },
+        {
+          "name": "Car Electronics",
+          "url": "https://www.jumia.ug/car-vehicle-electonics/",
+          "subcategories": [
+            { "name": "Car Audio Systems", "url": "https://www.jumia.ug/car-audio/" },
+            { "name": "Video Equipment", "url": "https://www.jumia.ug/car-video-equipment/" },
+            { "name": "Vehicle Tracking & Monitoring", "url": "https://www.jumia.ug/car-vehicle-tracking-and-monitoring-modules/" },
+            { "name": "Car Chargers", "url": "https://www.jumia.ug/mobile-phone-car-chargers-d/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Appliances",
+      "slug": "appliances",
+      "url": "https://www.jumia.ug/home-office-appliances/",
+      "groups": [
+        {
+          "name": "Large Appliances",
+          "url": "https://www.jumia.ug/home-improvement-appliances/",
+          "subcategories": [
+            { "name": "Refrigerators", "url": "https://www.jumia.ug/appliances-fridges-freezers/" },
+            { "name": "Freezers", "url": "https://www.jumia.ug/freezers/" },
+            { "name": "Washing Machines", "url": "https://www.jumia.ug/appliances-washers-dryers/" },
+            { "name": "Water Dispensers", "url": "https://www.jumia.ug/water-dispenser/" },
+            { "name": "Air Conditioners", "url": "https://www.jumia.ug/home-air-conditioners-accessories/" }
+          ]
+        },
+        {
+          "name": "Cooking Appliances",
+          "url": "https://www.jumia.ug/cooking-appliances/",
+          "subcategories": [
+            { "name": "Cookers", "url": "https://www.jumia.ug/home-cooking-appliances-cookers/" },
+            { "name": "Cooktops", "url": "https://www.jumia.ug/electric-cook-top/" },
+            { "name": "Microwave Ovens", "url": "https://www.jumia.ug/small-appliances-microwave/" },
+            { "name": "Rice Cookers", "url": "https://www.jumia.ug/rice-cooker/" },
+            { "name": "Electric Pressure Cookers", "url": "https://www.jumia.ug/electric-pressure-cookers/" }
+          ]
+        },
+        {
+          "name": "Appliance Accessories",
+          "url": null,
+          "subcategories": [
+            { "name": "Large Appliance Accessories", "url": "https://www.jumia.ug/large-appliance-accessories/" },
+            { "name": "Cooking Appliance Accessories", "url": "https://www.jumia.ug/home-cooking-appliance-accessories/" }
+          ]
+        },
+        {
+          "name": "Small Appliances",
+          "url": "https://www.jumia.ug/kitchen-dinning-small-appliances/",
+          "subcategories": [
+            { "name": "Blenders", "url": "https://www.jumia.ug/blenders/" },
+            { "name": "Juicers", "url": "https://www.jumia.ug/juicers/" },
+            { "name": "Kettles", "url": "https://www.jumia.ug/electric-kettles-d/" },
+            { "name": "Toasters", "url": "https://www.jumia.ug/toasters/" },
+            { "name": "Air Fryers", "url": "https://www.jumia.ug/category-url-en-air-fryers/" },
+            { "name": "Deep Fryers", "url": "https://www.jumia.ug/deep-fryers/" },
+            { "name": "Vacuum Cleaners", "url": "https://www.jumia.ug/vacuum-cleaners/" },
+            { "name": "Irons", "url": "https://www.jumia.ug/ironing-laundry/" },
+            { "name": "Food Processors", "url": "https://www.jumia.ug/food-processors/" },
+            { "name": "Coffee Makers", "url": "https://www.jumia.ug/coffee-makers/" },
+            { "name": "Ice Cream Machines", "url": "https://www.jumia.ug/icecream-machines/" }
+          ]
+        },
+        {
+          "name": "Heating, Cooling & Air Quality",
+          "url": null,
+          "subcategories": [
+            { "name": "Fans", "url": "https://www.jumia.ug/heating-cooling-air-quality/" },
+            { "name": "Heaters", "url": "https://www.jumia.ug/water-heaters/" },
+            { "name": "Air Purifiers", "url": "https://www.jumia.ug/air-purifier/" },
+            { "name": "Air Coolers", "url": "https://www.jumia.ug/air-conditioning/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "slug": "home",
+      "url": "https://www.jumia.ug/home-office/",
+      "groups": [
+        {
+          "name": "Bedding",
+          "url": "https://www.jumia.ug/bedding/",
+          "subcategories": [
+            { "name": "Air Mattresses & Accessories", "url": "https://www.jumia.ug/bedding-air-mattresses-accessories/" },
+            { "name": "Duvets, Covers & Sets", "url": "https://www.jumia.ug/blanket-duvet/" },
+            { "name": "Bed Pillows & Positioners", "url": "https://www.jumia.ug/bedding-pillows/" },
+            { "name": "Bedding Accessories", "url": "https://www.jumia.ug/bedding-accessories/" },
+            { "name": "Bedding Sets & Collections", "url": "https://www.jumia.ug/bedding-set-collections/" },
+            { "name": "Mosquito Net", "url": "https://www.jumia.ug/mosquito-net-3641/" },
+            { "name": "Bedspreads, Coverlets & Sets", "url": "https://www.jumia.ug/bed-spreads/" },
+            { "name": "Blankets & Throws", "url": "https://www.jumia.ug/blankets-throw/" },
+            { "name": "Comforters & Sets", "url": "https://www.jumia.ug/bedding-comforter-sets/" },
+            { "name": "Decorative Pillows, Inserts & Covers", "url": "https://www.jumia.ug/decorative-pillows-inserts-covers/" },
+            { "name": "Kids' Bedding", "url": "https://www.jumia.ug/kids-bedding/" },
+            { "name": "Mattress Pads & Protectors", "url": "https://www.jumia.ug/mattress-pads-protector/" },
+            { "name": "Mattress Toppers", "url": "https://www.jumia.ug/bedding-mattress-troppers/" },
+            { "name": "Nursery Bedding", "url": "https://www.jumia.ug/nursery-bedding/" },
+            { "name": "Quilts & Sets", "url": "https://www.jumia.ug/bedding-quilt-sets/" },
+            { "name": "Sheets & Pillowcases", "url": "https://www.jumia.ug/bedding-sheet-pillowcases/" }
+          ]
+        },
+        {
+          "name": "Arts, Crafts & Sewing",
+          "url": "https://www.jumia.ug/arts-crafts-sewing/",
+          "subcategories": [
+            { "name": "Fabric & Sewing Supplies", "url": "https://www.jumia.ug/fabric/" },
+            { "name": "Needles Arts & Crafts", "url": "https://www.jumia.ug/needlework/" },
+            { "name": "Scrapbooking & Stamps", "url": "https://www.jumia.ug/scrapbooking-stamping/" },
+            { "name": "Gift Wrapping Supplies", "url": "https://www.jumia.ug/gift-wrapping-supplies/" }
+          ]
+        },
+        {
+          "name": "Bath",
+          "url": "https://www.jumia.ug/bath/",
+          "subcategories": [
+            { "name": "Bath Linen Sets", "url": "https://www.jumia.ug/bath-linen-sets/" },
+            { "name": "Bath Rugs", "url": "https://www.jumia.ug/bath-rugs/" },
+            { "name": "Bathroom Accessories", "url": "https://www.jumia.ug/bathroom-accessories/" },
+            { "name": "Bathroom Furniture Sets", "url": "https://www.jumia.ug/bathroom-furniture-sets/" },
+            { "name": "Bathroom Shelves", "url": "https://www.jumia.ug/bathroom-shelves/" },
+            { "name": "Kids' Bath", "url": "https://www.jumia.ug/kids-bathing/" },
+            { "name": "Towels", "url": "https://www.jumia.ug/bath-towels/" }
+          ]
+        },
+        {
+          "name": "School & Office Supplies",
+          "url": "https://www.jumia.ug/office-products/",
+          "subcategories": [
+            { "name": "Stationery", "url": "https://www.jumia.ug/books-movies-music/" },
+            { "name": "Office & School Supplies", "url": "https://www.jumia.ug/office-school-supplies/" },
+            { "name": "Office Electronics", "url": "https://www.jumia.ug/office-electronics/" }
+          ]
+        },
+        {
+          "name": "Furniture",
+          "url": "https://www.jumia.ug/home-kitchen-furniture/",
+          "subcategories": [
+            { "name": "Living Room", "url": "https://www.jumia.ug/home-living-room-furniture/" },
+            { "name": "Bedroom Furniture", "url": "https://www.jumia.ug/home-bedroom-furniture/" },
+            { "name": "Dining Room", "url": "https://www.jumia.ug/kitchen-dining-room-furniture/" },
+            { "name": "Bean Bags", "url": "https://www.jumia.ug/game-recreation-room-bean-bag-chair/" },
+            { "name": "TV Units", "url": "https://www.jumia.ug/game-recreation-room-tv-furniture/" },
+            { "name": "Storage Units", "url": "https://www.jumia.ug/stroage-cabinet/" }
+          ]
+        },
+        {
+          "name": "Kitchen & Dining",
+          "url": "https://www.jumia.ug/home-kitchen-dining/",
+          "subcategories": [
+            { "name": "Cookware", "url": "https://www.jumia.ug/kitchen-dining-cookware/" },
+            { "name": "Bakeware", "url": "https://www.jumia.ug/kitchen-dining-bakeware/" },
+            { "name": "Tableware", "url": "https://www.jumia.ug/tableware/" },
+            { "name": "Kitchen Utensils", "url": "https://www.jumia.ug/kitchen-utensils-gadgets/" },
+            { "name": "Kitchen Storage", "url": "https://www.jumia.ug/kitchen-storage-organization/" }
+          ]
+        },
+        {
+          "name": "Home Essentials",
+          "url": null,
+          "subcategories": [
+            { "name": "Home Decor", "url": "https://www.jumia.ug/home-decor/" },
+            { "name": "Lighting", "url": "https://www.jumia.ug/home-lighting/" },
+            { "name": "Storage & Organization", "url": "https://www.jumia.ug/home-kitchen-storage-organization/" },
+            { "name": "Power & Hand Tools", "url": "https://www.jumia.ug/power-hand-tools/" },
+            { "name": "Cleaning Supplies", "url": "https://www.jumia.ug/home-cleaning-supplies/" },
+            { "name": "Tools & Improvement", "url": "https://www.jumia.ug/tools-home-improvement/" }
+          ]
+        },
+        {
+          "name": "Garden & Outdoors",
+          "url": "https://www.jumia.ug/patio-lawn-garden/",
+          "subcategories": [
+            { "name": "Outdoor Decor", "url": "https://www.jumia.ug/outdoor-decor/" },
+            { "name": "Outdoor Furniture & Accessories", "url": "https://www.jumia.ug/outdoor-patio-furniture-accessories/" },
+            { "name": "Grills & Outdoor Cooking", "url": "https://www.jumia.ug/grills-outdoor-cooking/" },
+            { "name": "Gardening & Lawn Care", "url": "https://www.jumia.ug/gardening-lawn-care/" },
+            { "name": "Artificial Plants", "url": "https://www.jumia.ug/artificial-flowers/" }
+          ]
+        },
+        {
+          "name": "Celebrations",
+          "url": "https://www.jumia.ug/event-party-supplies/",
+          "subcategories": [
+            { "name": "Seasonal Decor", "url": "https://www.jumia.ug/seasonal-decor/" },
+            { "name": "Decoration & Supplies", "url": "https://www.jumia.ug/party-decorations-supplies/" },
+            { "name": "Food Service Disposables", "url": "https://www.jumia.ug/food-service-disposables/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fashion",
+      "slug": "fashion",
+      "url": "https://www.jumia.ug/category-fashion-by-jumia/",
+      "groups": [
+        {
+          "name": "Women's Fashion",
+          "url": "https://www.jumia.ug/womens-fashion/",
+          "subcategories": [
+            { "name": "Clothing", "url": "https://www.jumia.ug/womens-clothing/" },
+            { "name": "Shoes", "url": "https://www.jumia.ug/womens-shoes/" },
+            { "name": "Accessories", "url": "https://www.jumia.ug/womens-fashion-accessories/" },
+            { "name": "Jewelry", "url": "https://www.jumia.ug/womens-jewelry/" },
+            { "name": "Handbags & Wallets", "url": "https://www.jumia.ug/womens-bags/" },
+            { "name": "Costumes & Accessories", "url": "https://www.jumia.ug/womens-costumes-accessories/" }
+          ]
+        },
+        {
+          "name": "Watches & Sunglasses",
+          "url": "https://www.jumia.ug/watches-sunglasses/",
+          "subcategories": [
+            { "name": "Unisex Watches", "url": "https://www.jumia.ug/unisex-watches/" },
+            { "name": "Women's Watches", "url": "https://www.jumia.ug/women-watches/" },
+            { "name": "Men's Watches", "url": "https://www.jumia.ug/mens-watches/" },
+            { "name": "Watch Accessories", "url": "https://www.jumia.ug/watch-accessories/" }
+          ]
+        },
+        {
+          "name": "Men's Fashion",
+          "url": "https://www.jumia.ug/mens-fashion/",
+          "subcategories": [
+            { "name": "Clothing", "url": "https://www.jumia.ug/men-clothing/" },
+            { "name": "Shoes", "url": "https://www.jumia.ug/mens-shoes/" },
+            { "name": "Accessories", "url": "https://www.jumia.ug/mens-fashion-accessories/" },
+            { "name": "Jewelry", "url": "https://www.jumia.ug/mens-jewelry/" },
+            { "name": "Costumes & Accessories", "url": "https://www.jumia.ug/mens-fashion-costumes-accessories/" }
+          ]
+        },
+        {
+          "name": "Weddings",
+          "url": "https://www.jumia.ug/fashion-weddings/",
+          "subcategories": [
+            { "name": "Accessories", "url": "https://www.jumia.ug/wedding-accessories/" },
+            { "name": "Brides Apparel", "url": "https://www.jumia.ug/brides-wedding-aaparel/" }
+          ]
+        },
+        {
+          "name": "Kids' Fashion",
+          "url": "https://www.jumia.ug/kids-fashion/",
+          "subcategories": [
+            { "name": "Boys' Fashion", "url": "https://www.jumia.ug/kids-boys-fashion/" },
+            { "name": "Girls' Fashion", "url": "https://www.jumia.ug/kids-girls-fashion/" },
+            { "name": "Boys", "url": "https://www.jumia.ug/boys-fashion/" },
+            { "name": "Girls", "url": "https://www.jumia.ug/teen-girls-fashion/" }
+          ]
+        },
+        {
+          "name": "Luggage & Travel Gear",
+          "url": "https://www.jumia.ug/luggage-travel-gear/",
+          "subcategories": [
+            { "name": "Backpacks", "url": "https://www.jumia.ug/luggage-non-wheeled-backpacks/" },
+            { "name": "Gym Bags", "url": "https://www.jumia.ug/luggage-gym-bags/" },
+            { "name": "Luggage", "url": "https://www.jumia.ug/luggage/" },
+            { "name": "Luggage Sets", "url": "https://www.jumia.ug/travel-luggage-sets/" },
+            { "name": "Messenger Bags", "url": "https://www.jumia.ug/messenger-bags/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health & Beauty",
+      "slug": "health-beauty",
+      "url": "https://www.jumia.ug/health-beauty/",
+      "groups": [
+        {
+          "name": "Makeup",
+          "url": "https://www.jumia.ug/womens-make-up/",
+          "subcategories": [
+            { "name": "Eyes", "url": "https://www.jumia.ug/eyes-makeup/" },
+            { "name": "Face", "url": "https://www.jumia.ug/womens-face-make-up/" },
+            { "name": "Lips", "url": "https://www.jumia.ug/lips-make-up/" },
+            { "name": "Makeup Set", "url": "https://www.jumia.ug/makeup-sets-makeup/" }
+          ]
+        },
+        {
+          "name": "Fragrances",
+          "url": "https://www.jumia.ug/health-beauty-fragrances/",
+          "subcategories": [
+            { "name": "Women's", "url": "https://www.jumia.ug/health-beauty-fragrances/?gender=Women" },
+            { "name": "Men's", "url": "https://www.jumia.ug/health-beauty-fragrances/?gender=Men" },
+            { "name": "Unisex", "url": "https://www.jumia.ug/unisex-fragrances/" },
+            { "name": "Celebrity Fragrances", "url": "https://www.jumia.ug/celebrity-fragrances/" }
+          ]
+        },
+        {
+          "name": "Personal Care",
+          "url": "https://www.jumia.ug/personal-care/",
+          "subcategories": [
+            { "name": "Deodorants & Antiperspirants", "url": "https://www.jumia.ug/antiperspirants-deodorants/" },
+            { "name": "Hair Care", "url": "https://www.jumia.ug/hair-scalp-care/" },
+            { "name": "Shave & Hair Removal", "url": "https://www.jumia.ug/shave-hair-removal-products/" },
+            { "name": "Skin Care", "url": "https://www.jumia.ug/skin-care-products/" },
+            { "name": "Men's Grooming", "url": "https://www.jumia.ug/mens-grooming-products/" },
+            { "name": "Sexual Wellness", "url": "https://www.jumia.ug/fertility-sexual-wellness/" }
+          ]
+        },
+        {
+          "name": "Hair Care",
+          "url": "https://www.jumia.ug/hair-care-d/",
+          "subcategories": [
+            { "name": "Hair Accessories", "url": "https://www.jumia.ug/hair-accessories/" },
+            { "name": "Shampoo & Conditioners", "url": "https://www.jumia.ug/shampoo-conditioner-sets/" },
+            { "name": "Extensions, Wigs & Accessories", "url": "https://www.jumia.ug/extensions-wigs-accessories/" }
+          ]
+        },
+        {
+          "name": "Oral Care",
+          "url": "https://www.jumia.ug/oral-care/",
+          "subcategories": [
+            { "name": "Toothpaste", "url": "https://www.jumia.ug/toothpaste/" },
+            { "name": "Toothbrushes", "url": "https://www.jumia.ug/toothbrushes/" },
+            { "name": "Infant Dental Care", "url": "https://www.jumia.ug/infant-dental-care/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Supermarket",
+      "slug": "supermarket",
+      "url": "https://www.jumia.ug/groceries/",
+      "groups": [
+        {
+          "name": "Food Cupboard",
+          "url": "https://www.jumia.ug/food-cupboard-supplies/",
+          "subcategories": [
+            { "name": "Sugar", "url": "https://www.jumia.ug/sugar-3999/" },
+            { "name": "Flours", "url": "https://www.jumia.ug/flours-meals/" },
+            { "name": "Dried Beans, Grains & Rice", "url": "https://www.jumia.ug/dried-beans-grains-rice/" },
+            { "name": "Snacks", "url": "https://www.jumia.ug/crisps-snacks-nuts/" },
+            { "name": "Cooking Oil", "url": "https://www.jumia.ug/cooking-oil/" },
+            { "name": "Coffee, Tea & Cocoa", "url": "https://www.jumia.ug/hot-beverages-coffee-tea-cocoa/" },
+            { "name": "Pasta", "url": "https://www.jumia.ug/pasta-1593/" },
+            { "name": "Breakfast Foods", "url": "https://www.jumia.ug/breakfast-foods/" },
+            { "name": "Spices", "url": "https://www.jumia.ug/cooking-spices/" }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "url": null,
+          "subcategories": [
+            { "name": "Soft Drinks", "url": "https://www.jumia.ug/soft-drinks/" },
+            { "name": "Milk & Cream", "url": "https://www.jumia.ug/grocery-milk-cream/" },
+            { "name": "Fruit Juice", "url": "https://www.jumia.ug/juice-drinks/" },
+            { "name": "Water", "url": "https://www.jumia.ug/water/" }
+          ]
+        },
+        {
+          "name": "Beers, Wines & Spirits",
+          "url": "https://www.jumia.ug/beers-wine-spirits/",
+          "subcategories": [
+            { "name": "Vodka", "url": "https://www.jumia.ug/vodka/" },
+            { "name": "Red Wine", "url": "https://www.jumia.ug/red-wine/" },
+            { "name": "Liquor", "url": "https://www.jumia.ug/liqueor/" },
+            { "name": "Beers", "url": "https://www.jumia.ug/beers/" },
+            { "name": "White Wine", "url": "https://www.jumia.ug/white-wine/" },
+            { "name": "Whiskey", "url": "https://www.jumia.ug/whiskey/" },
+            { "name": "Champagne", "url": "https://www.jumia.ug/champagne-sparkling-wine/" }
+          ]
+        },
+        {
+          "name": "Baby Products",
+          "url": "https://www.jumia.ug/baby-products/",
+          "subcategories": [
+            { "name": "Disposable Diapers", "url": "https://www.jumia.ug/baby-disposable-diapers/" },
+            { "name": "Wipes & Refills", "url": "https://www.jumia.ug/baby-wipes-refills/" },
+            { "name": "Feeding", "url": "https://www.jumia.ug/baby-feeding-products/" }
+          ]
+        },
+        {
+          "name": "Household Cleaning",
+          "url": "https://www.jumia.ug/household-supplies/",
+          "subcategories": [
+            { "name": "Laundry", "url": "https://www.jumia.ug/laundry-supplies/" },
+            { "name": "Toilet Cleaners", "url": "https://www.jumia.ug/household-toilet-cleaners/" },
+            { "name": "Toilet Paper, Wipes & Kitchen Towels", "url": "https://www.jumia.ug/papers-rolls/" },
+            { "name": "Household Cleaning", "url": "https://www.jumia.ug/household-bathroom-toilet-cleaners/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Baby Products",
+      "slug": "baby-products",
+      "url": "https://www.jumia.ug/baby-products/",
+      "groups": [
+        {
+          "name": "Apparel & Accessories",
+          "url": "https://www.jumia.ug/kiddies-accessories/",
+          "subcategories": [
+            { "name": "Baby Boys", "url": "https://www.jumia.ug/baby-boys-fashion/" },
+            { "name": "Baby Girls", "url": "https://www.jumia.ug/baby-girl-fashion-accessories/" }
+          ]
+        },
+        {
+          "name": "Feeding",
+          "url": "https://www.jumia.ug/baby-feeding-products/",
+          "subcategories": [
+            { "name": "Baby Food", "url": "https://www.jumia.ug/baby-feeding-foods/" },
+            { "name": "Bottle-Feeding", "url": "https://www.jumia.ug/baby-bottle-feeding/" },
+            { "name": "Breastfeeding", "url": "https://www.jumia.ug/baby-breastfeeding/" },
+            { "name": "Solid Feeding", "url": "https://www.jumia.ug/baby-solid-feeding/" },
+            { "name": "Food Storage", "url": "https://www.jumia.ug/baby-food-storage-on-the-go/" },
+            { "name": "Highchairs & Booster Seats", "url": "https://www.jumia.ug/baby-highchairs-boosters/" },
+            { "name": "Pacifiers & Accessories", "url": "https://www.jumia.ug/baby-pacifiers-accessories/" },
+            { "name": "Bibs & Burp Cloths", "url": "https://www.jumia.ug/baby-bibs-burp-cloths/" }
+          ]
+        },
+        {
+          "name": "Baby & Toddler Toys",
+          "url": "https://www.jumia.ug/baby-toddler-toys/",
+          "subcategories": [
+            { "name": "Activity Play Centers", "url": "https://www.jumia.ug/baby-play-mats-activity-gyms/" },
+            { "name": "Music & Sound Toys", "url": "https://www.jumia.ug/baby-music-sound-toys/" },
+            { "name": "Bath Toys", "url": "https://www.jumia.ug/baby-bath-toys/" },
+            { "name": "Push & Pull Toys", "url": "https://www.jumia.ug/baby-plush-toys/" },
+            { "name": "Toy Gift Sets", "url": "https://www.jumia.ug/baby-toy-gift-sets/" },
+            { "name": "Electronic Learning Toys", "url": "https://www.jumia.ug/electronic-learning-toys/" },
+            { "name": "Car Seat & Stroller Toys", "url": "https://www.jumia.ug/baby-car-seats-stroller-toys/" },
+            { "name": "Balls", "url": "https://www.jumia.ug/baby-toys-balls/" },
+            { "name": "Blocks", "url": "https://www.jumia.ug/baby-toy-blocks/" }
+          ]
+        },
+        {
+          "name": "Bathing & Skin Care",
+          "url": "https://www.jumia.ug/baby-bathing-skin-care/",
+          "subcategories": [
+            { "name": "Bathroom Safety", "url": "https://www.jumia.ug/baby-bathroom-safety/" },
+            { "name": "Gift Sets", "url": "https://www.jumia.ug/baby-gift-sets/" },
+            { "name": "Grooming & Healthcare Kits", "url": "https://www.jumia.ug/baby-grooming-healthcare-kits/" },
+            { "name": "Non-Slip Bath Mats", "url": "https://www.jumia.ug/baby-non-slip-bath-mats/" },
+            { "name": "Shampoo", "url": "https://www.jumia.ug/baby-skincare-shampoo/" },
+            { "name": "Skin Care", "url": "https://www.jumia.ug/baby-skincare/" },
+            { "name": "Wash Cloths & Towels", "url": "https://www.jumia.ug/baby-washcloths-towels/" }
+          ]
+        },
+        {
+          "name": "Health & Baby Care",
+          "url": "https://www.jumia.ug/baby-health-care/",
+          "subcategories": [
+            { "name": "Thermometers", "url": "https://www.jumia.ug/baby-thermometers/" },
+            { "name": "Tooth Brushes", "url": "https://www.jumia.ug/baby-toothbrushes/" },
+            { "name": "Teethers & Teething Relief", "url": "https://www.jumia.ug/baby-teethers-teething-relief/" }
+          ]
+        },
+        {
+          "name": "Diapering",
+          "url": "https://www.jumia.ug/baby-diapering/",
+          "subcategories": [
+            { "name": "Diaper Bags", "url": "https://www.jumia.ug/baby-diaper-bags/" },
+            { "name": "Disposable Diapers", "url": "https://www.jumia.ug/baby-disposable-diapers/" },
+            { "name": "Cloth Diapers", "url": "https://www.jumia.ug/baby-cloth-diapers/" }
+          ]
+        },
+        {
+          "name": "Gear",
+          "url": "https://www.jumia.ug/baby-gear-products/",
+          "subcategories": [
+            { "name": "Backpacks & Carriers", "url": "https://www.jumia.ug/baby-carriers-backpacks/" },
+            { "name": "Swings, Jumpers & Bouncers", "url": "https://www.jumia.ug/baby-swing-jumpers-bouncers/" },
+            { "name": "Walkers", "url": "https://www.jumia.ug/walkers-strollers/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sporting Goods",
+      "slug": "sporting-goods",
+      "url": "https://www.jumia.ug/sporting-goods/",
+      "groups": [
+        {
+          "name": "Sporting Goods",
+          "url": "https://www.jumia.ug/sporting-goods/",
+          "subcategories": [
+            { "name": "Outdoor & Adventure", "url": "https://www.jumia.ug/sporting-goods-outdoor-adventure/" },
+            { "name": "Outdoor Recreation", "url": "https://www.jumia.ug/sporting-goods-outdoor-recreation/" },
+            { "name": "Racquet Sports", "url": "https://www.jumia.ug/sporting-goods-racquet-sports/" },
+            { "name": "Sports & Fitness", "url": "https://www.jumia.ug/sports-fitness/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Toys & Games",
+      "slug": "toys-games",
+      "url": "https://www.jumia.ug/toys-games/",
+      "groups": [
+        {
+          "name": "Toys & Games",
+          "url": "https://www.jumia.ug/toys-games/",
+          "subcategories": [
+            { "name": "Games", "url": "https://www.jumia.ug/kids-games/" },
+            { "name": "Sports & Outdoor Play", "url": "https://www.jumia.ug/outdoor-sports-toys/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Books, Movies & Music",
+      "slug": "books-movies-music",
+      "url": "https://www.jumia.ug/books-movies-music/",
+      "groups": [
+        {
+          "name": "Books, Movies & Music",
+          "url": "https://www.jumia.ug/books-movies-music/",
+          "subcategories": [
+            { "name": "Books, Movies & Music", "url": "https://www.jumia.ug/books-movies-music/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Automobile",
+      "slug": "automobile",
+      "url": "https://www.jumia.ug/automobile/",
+      "groups": [
+        {
+          "name": "Automobile",
+          "url": "https://www.jumia.ug/automobile/",
+          "subcategories": [
+            { "name": "Car Electronics & Accessories", "url": "https://www.jumia.ug/car-electronics-accessories/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pet Supplies",
+      "slug": "pet-supplies",
+      "url": "https://www.jumia.ug/pet-supplies/",
+      "groups": [
+        {
+          "name": "Pet Supplies",
+          "url": "https://www.jumia.ug/pet-supplies/",
+          "subcategories": [
+            { "name": "Pet Supplies", "url": "https://www.jumia.ug/pet-supplies/" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Musical Instruments",
+      "slug": "musical-instruments",
+      "url": "https://www.jumia.ug/musical-instruments/",
+      "groups": [
+        {
+          "name": "Musical Instruments",
+          "url": "https://www.jumia.ug/musical-instruments/",
+          "subcategories": [
+            { "name": "Musical Instruments", "url": "https://www.jumia.ug/musical-instruments/" }
+          ]
+        }
+      ]
+    }
+  ]
+}

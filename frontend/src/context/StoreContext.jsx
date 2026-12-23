@@ -1,0 +1,339 @@
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import seedProducts from '../data/products.json';
+import { DEFAULT_BANNERS, DEFAULT_COUPONS, STORE_INFO } from '../lib/constants';
+import { auth, db, googleProvider, isFirebaseConfigured } from '../lib/firebase';
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+} from 'firebase/auth';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+
+const StoreContext = createContext(null);
+
+function loadLS(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function StoreProvider({ children }) {
+  // Catalog (editable from Admin Dashboard)
+  const [products, setProducts] = useState(() => loadLS('tos_products', seedProducts));
+  const [banners, setBanners] = useState(() => loadLS('tos_banners', DEFAULT_BANNERS));
+  const [coupons, setCoupons] = useState(() => loadLS('tos_coupons', DEFAULT_COUPONS));
+  const [settings, setSettings] = useState(() => loadLS('tos_settings', STORE_INFO));
+  const [flashSaleEndsAt, setFlashSaleEndsAt] = useState(() => {
+    const saved = loadLS('tos_flash_end', null);
+    if (saved && saved > Date.now()) return saved;
+    return Date.now() + 1000 * 60 * 60 * 7 + 1000 * 60 * 42; // 7h 42m default countdown
+  });
+
+  // Shopping state
+  const [cart, setCart] = useState(() => loadLS('tos_cart', []));
+  const [wishlist, setWishlist] = useState(() => loadLS('tos_wishlist', []));
+  const [orders, setOrders] = useState(() => loadLS('tos_orders', []));
+  const [reviews, setReviews] = useState(() => loadLS('tos_reviews', {}));
+  const [addresses, setAddresses] = useState(() => loadLS('tos_addresses', []));
+  const [cartOpen, setCartOpen] = useState(false);
+  const [appliedCoupon, setAppliedCoupon] = useState(() => loadLS('tos_coupon', null));
+  const [toast, setToast] = useState(null);
+
+  // Auth state (works with Firebase Auth when configured + seamless demo mode locally)
+  const [user, setUser] = useState(() => loadLS('tos_user', null));
+
+  // Persist to localStorage
+  useEffect(() => localStorage.setItem('tos_products', JSON.stringify(products)), [products]);
+  useEffect(() => localStorage.setItem('tos_banners', JSON.stringify(banners)), [banners]);
+  useEffect(() => localStorage.setItem('tos_coupons', JSON.stringify(coupons)), [coupons]);
+  useEffect(() => localStorage.setItem('tos_settings', JSON.stringify(settings)), [settings]);
+  useEffect(() => localStorage.setItem('tos_flash_end', JSON.stringify(flashSaleEndsAt)), [flashSaleEndsAt]);
+  useEffect(() => localStorage.setItem('tos_cart', JSON.stringify(cart)), [cart]);
+  useEffect(() => localStorage.setItem('tos_wishlist', JSON.stringify(wishlist)), [wishlist]);
+  useEffect(() => localStorage.setItem('tos_orders', JSON.stringify(orders)), [orders]);
+  useEffect(() => localStorage.setItem('tos_reviews', JSON.stringify(reviews)), [reviews]);
+  useEffect(() => localStorage.setItem('tos_addresses', JSON.stringify(addresses)), [addresses]);
+  useEffect(() => localStorage.setItem('tos_coupon', JSON.stringify(appliedCoupon)), [appliedCoupon]);
+  useEffect(() => {
+    if (!isFirebaseConfigured) localStorage.setItem('tos_user', JSON.stringify(user));
+  }, [user]);
+
+  // Listen to Firebase Auth if configured
+  useEffect(() => {
+    if (!isFirebaseConfigured || !auth) return;
+    const unsub = onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser) {
+        setUser(null);
+        return;
+      }
+      let role = 'customer';
+      try {
+        const snap = await getDoc(doc(db, 'users', fbUser.uid));
+        if (snap.exists() && snap.data().role) role = snap.data().role;
+      } catch {}
+      setUser({
+        uid: fbUser.uid,
+        email: fbUser.email,
+        name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Customer',
+        role,
+      });
+    });
+    return () => unsub();
+  }, []);
+
+  const showToast = (msg, type = 'success') => {
+    setToast({ msg, type, id: Date.now() });
+    setTimeout(() => {
+      setToast((prev) => (prev && Date.now() - prev.id >= 2700 ? null : prev));
+    }, 2800);
+  };
+
+  // Cart actions
+  const addToCart = (product, qty = 1, variant = null) => {
+    const selectedVariant = variant || product.unit || 'Standard';
+    setCart((prev) => {
+      const idx = prev.findIndex((i) => i.id === product.id && i.variant === selectedVariant);
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = { ...next[idx], qty: Math.min(99, next[idx].qty + qty) };
+        return next;
+      }
+      return [
+        ...prev,
+        {
+          id: product.id,
+          name: product.name,
+          brand: product.brand,
+          price: product.price,
+          oldPrice: product.oldPrice,
+          image: product.localImage || product.imageUrl,
+          variant: selectedVariant,
+          category: product.category,
+          qty,
+        },
+      ];
+    });
+    showToast(`Added "${product.name.slice(0, 28)}..." to cart`);
+  };
+
+  const updateCartQty = (id, variant, qty) => {
+    setCart((prev) => {
+      if (qty <= 0) return prev.filter((i) => !(i.id === id && i.variant === variant));
+      return prev.map((i) => (i.id === id && i.variant === variant ? { ...i, qty: Math.min(99, qty) } : i));
+    });
+  };
+
+  const removeFromCart = (id, variant) => {
+    setCart((prev) => prev.filter((i) => !(i.id === id && i.variant === variant)));
+  };
+
+  const clearCart = () => {
+    setCart([]);
+    setAppliedCoupon(null);
+  };
+
+  const cartCount = useMemo(() => cart.reduce((s, i) => s + i.qty, 0), [cart]);
+  const productsSubtotal = useMemo(() => cart.reduce((s, i) => s + i.price * i.qty, 0), [cart]);
+
+  const discountAmount = useMemo(() => {
+    if (!appliedCoupon) return 0;
+    if (productsSubtotal < (appliedCoupon.minSpend || 0)) return 0;
+    if (appliedCoupon.type === 'percent') return Math.round((productsSubtotal * appliedCoupon.value) / 100);
+    return Math.min(productsSubtotal, Number(appliedCoupon.value) || 0);
+  }, [appliedCoupon, productsSubtotal]);
+
+  // PRODUCTS ONLY PAYABLE NOW (Delivery fee agreed with support after order!)
+  const payableNowTotal = Math.max(0, productsSubtotal - discountAmount);
+
+  const applyCoupon = (code) => {
+    const clean = String(code || '').trim().toUpperCase();
+    const found = coupons.find((c) => c.code.toUpperCase() === clean);
+    if (!found) {
+      showToast('Invalid promo code', 'error');
+      return false;
+    }
+    if (productsSubtotal < (found.minSpend || 0)) {
+      showToast(`Min spend for ${found.code} is UGX ${found.minSpend.toLocaleString()}`, 'error');
+      return false;
+    }
+    setAppliedCoupon(found);
+    showToast(`Promo code ${found.code} applied!`);
+    return true;
+  };
+
+  // Wishlist
+  const toggleWishlist = (productId) => {
+    setWishlist((prev) => {
+      const exists = prev.includes(productId);
+      showToast(exists ? 'Removed from saved items' : 'Saved to wishlist');
+      return exists ? prev.filter((id) => id !== productId) : [...prev, productId];
+    });
+  };
+
+  // Reviews
+  const addReview = (productId, { rating, comment, author }) => {
+    const entry = {
+      id: `rev-${Date.now()}`,
+      rating: Number(rating) || 5,
+      comment: String(comment || '').trim(),
+      author: author || user?.name || 'Verified Shopper',
+      approved: true,
+      createdAt: new Date().toISOString(),
+    };
+    setReviews((prev) => ({
+      ...prev,
+      [productId]: [entry, ...(prev[productId] || [])],
+    }));
+    showToast('Thank you! Review posted.');
+  };
+
+  // Orders
+  const createOrder = (orderData) => {
+    const orderRef = `TOS-${Math.floor(1000 + Math.random() * 9000)}`;
+    const newOrder = {
+      orderRef,
+      userId: user?.uid || null,
+      customerName: orderData.customerName,
+      customerPhone: orderData.customerPhone,
+      deliveryMethod: orderData.deliveryMethod, // 'delivery' | 'pickup'
+      address: orderData.address || null,
+      items: orderData.items,
+      productsSubtotal: orderData.productsSubtotal,
+      discountAmount: orderData.discountAmount || 0,
+      amountPayable: orderData.amountPayable, // strictly products-only
+      paymentMethod: orderData.paymentMethod,
+      paymentStatus: orderData.paymentMethod === 'COD' ? 'COD_PENDING' : 'PENDING',
+      transactionId: orderData.transactionId || '',
+      deliveryFee: null,
+      deliveryFeeAgreed: false,
+      riderName: '',
+      riderPhone: '',
+      status: 'Order Placed',
+      createdAt: new Date().toISOString(),
+    };
+    setOrders((prev) => [newOrder, ...prev]);
+    return newOrder;
+  };
+
+  const updateOrder = (orderRef, patch) => {
+    setOrders((prev) => prev.map((o) => (o.orderRef === orderRef ? { ...o, ...patch } : o)));
+  };
+
+  // Auth helpers
+  const login = async (email, password, demoRole = 'customer') => {
+    if (isFirebaseConfigured && auth) {
+      await signInWithEmailAndPassword(auth, email, password);
+      showToast('Signed in successfully!');
+      return;
+    }
+    setUser({
+      uid: `demo-${Date.now()}`,
+      email,
+      name: email.split('@')[0],
+      role: demoRole,
+    });
+    showToast(`Signed in (${demoRole})`);
+  };
+
+  const register = async (name, email, password) => {
+    if (isFirebaseConfigured && auth) {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      try {
+        await setDoc(doc(db, 'users', cred.user.uid), { name, email, role: 'customer', createdAt: new Date().toISOString() });
+      } catch {}
+      showToast('Account created!');
+      return;
+    }
+    setUser({ uid: `demo-${Date.now()}`, email, name, role: 'customer' });
+    showToast('Account created!');
+  };
+
+  const loginWithGoogle = async () => {
+    if (isFirebaseConfigured && auth && googleProvider) {
+      await signInWithPopup(auth, googleProvider);
+      showToast('Signed in with Google!');
+      return;
+    }
+    setUser({ uid: 'demo-google', email: 'shopper@taataowen.ug', name: 'Owen Shopper', role: 'customer' });
+    showToast('Signed in with Google (Demo Mode)');
+  };
+
+  const logout = async () => {
+    if (isFirebaseConfigured && auth) await signOut(auth);
+    setUser(null);
+    showToast('Signed out');
+  };
+
+  // Admin catalog helpers
+  const upsertProduct = (prod) => {
+    setProducts((prev) => {
+      const exists = prev.some((p) => p.id === prod.id);
+      if (exists) return prev.map((p) => (p.id === prod.id ? { ...p, ...prod } : p));
+      return [{ ...prod, id: prod.id || `prod-${Date.now()}` }, ...prev];
+    });
+    showToast('Product saved!');
+  };
+
+  const deleteProduct = (id) => {
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+    showToast('Product deleted');
+  };
+
+  const value = {
+    products,
+    setProducts,
+    banners,
+    setBanners,
+    coupons,
+    setCoupons,
+    settings,
+    setSettings,
+    flashSaleEndsAt,
+    setFlashSaleEndsAt,
+    cart,
+    cartCount,
+    cartOpen,
+    setCartOpen,
+    productsSubtotal,
+    discountAmount,
+    payableNowTotal,
+    appliedCoupon,
+    setAppliedCoupon,
+    applyCoupon,
+    addToCart,
+    updateCartQty,
+    removeFromCart,
+    clearCart,
+    wishlist,
+    toggleWishlist,
+    orders,
+    createOrder,
+    updateOrder,
+    reviews,
+    addReview,
+    addresses,
+    setAddresses,
+    user,
+    login,
+    register,
+    loginWithGoogle,
+    logout,
+    upsertProduct,
+    deleteProduct,
+    toast,
+    showToast,
+  };
+
+  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+}
+
+export function useStore() {
+  const ctx = useContext(StoreContext);
+  if (!ctx) throw new Error('useStore must be used inside StoreProvider');
+  return ctx;
+}

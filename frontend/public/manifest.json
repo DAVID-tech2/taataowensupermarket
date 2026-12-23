@@ -1,0 +1,18 @@
+{
+  "name": "Taata Owen Supermarket",
+  "short_name": "Taata Owen",
+  "description": "Shop groceries, drinks, fresh bakery, appliances, home essentials, beauty & baby care in Kampala & Mukono, Uganda.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#F68B1E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

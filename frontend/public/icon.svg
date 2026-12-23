@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#F68B1E"/>
+  <path d="M28 42h72l-8 44H38L28 42Z" fill="#fff"/>
+  <circle cx="46" cy="98" r="9" fill="#1E293B"/>
+  <circle cx="84" cy="98" r="9" fill="#1E293B"/>
+  <path d="M20 30h14l4 12" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <text x="64" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="24" fill="#F68B1E">TO</text>
+</svg>
