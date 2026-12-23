@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  X,
   Phone,
   MapPin,
   Package,
@@ -152,6 +153,20 @@ export default function Header() {
               placeholder="Search products, brands..."
               className="flex-1 bg-transparent px-2.5 py-1.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 min-w-0"
             />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  setQuery('');
+                  setShowSuggest(false);
+                  searchRef.current?.querySelector('input')?.focus();
+                }}
+                className="w-6 h-6 rounded-full hover:bg-slate-200 text-slate-500 flex items-center justify-center mr-1 shrink-0 transition"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
             <button
               type="submit"
               className="bg-[#F68B1E] hover:bg-[#E0780E] text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-1.5 rounded-full transition shrink-0"
