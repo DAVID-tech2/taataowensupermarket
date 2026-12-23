@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taata-owen-v5';
+const CACHE_NAME = 'taata-owen-v6';
 const APP_SHELL = ['/', '/index.html', '/manifest.json', '/logo.jpg'];
 
 self.addEventListener('install', (event) => {
