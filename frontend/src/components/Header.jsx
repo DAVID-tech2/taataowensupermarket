@@ -48,35 +48,41 @@ export default function Header() {
     navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
   };
 
+  const isAdmin =
+    Boolean(user) &&
+    (user.role === 'admin' || user.email?.toLowerCase() === 'admin@taataowen.com');
+
   return (
-    <header className="sticky top-0 z-40 bg-white shadow-sm no-print">
-      {/* Top utility strip */}
-      <div className="bg-[#1E293B] text-white text-xs">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-sky-100 no-print">
+      {/* Top utility strip — rich sky-blue gradient */}
+      <div className="bg-gradient-to-r from-[#0C4A6E] via-[#0369A1] to-[#0284C7] text-white text-xs">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 h-8 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 sm:gap-5 overflow-hidden">
             <a
               href={buildWhatsappLink('Hello Taata Owen Supermarket, I would like to place an order.', settings.whatsapp)}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1 hover:text-[#F68B1E] transition whitespace-nowrap"
+              className="flex items-center gap-1 hover:text-amber-300 transition whitespace-nowrap"
             >
-              <Phone className="w-3.5 h-3.5 text-[#F68B1E]" />
+              <Phone className="w-3.5 h-3.5 text-sky-200" />
               <span>Call/WhatsApp: {settings.phone}</span>
             </a>
-            <span className="hidden md:flex items-center gap-1 text-slate-300 whitespace-nowrap">
-              <MapPin className="w-3.5 h-3.5 text-[#F68B1E]" />
+            <span className="hidden md:flex items-center gap-1 text-sky-100 whitespace-nowrap">
+              <MapPin className="w-3.5 h-3.5 text-amber-300" />
               Delivering in {settings.location}
             </span>
           </div>
           <div className="flex items-center gap-3 sm:gap-4 whitespace-nowrap">
-            <Link to="/track-order" className="hover:text-[#F68B1E] flex items-center gap-1 transition">
-              <Package className="w-3.5 h-3.5 text-[#F68B1E]" />
+            <Link to="/track-order" className="hover:text-amber-300 flex items-center gap-1 transition">
+              <Package className="w-3.5 h-3.5 text-sky-200" />
               <span>Track Order</span>
             </Link>
-            <Link to="/admin" className="hidden sm:inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 transition">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Admin</span>
-            </Link>
+            {isAdmin && (
+              <Link to="/admin" className="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 font-semibold transition">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Admin</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -192,9 +198,11 @@ export default function Header() {
                     <Link to="/account?tab=wishlist" onClick={() => setAcctOpen(false)} className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-slate-50">
                       <Heart className="w-4 h-4 text-slate-500" /> Saved Items
                     </Link>
-                    <Link to="/admin" onClick={() => setAcctOpen(false)} className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-orange-50 text-[#F68B1E] font-medium">
-                      <ShieldCheck className="w-4 h-4" /> Admin Panel
-                    </Link>
+                    {isAdmin && (
+                      <Link to="/admin" onClick={() => setAcctOpen(false)} className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-sky-50 text-sky-700 font-semibold">
+                        <ShieldCheck className="w-4 h-4" /> Admin Panel
+                      </Link>
+                    )}
                     <button
                       onClick={() => {
                         logout();

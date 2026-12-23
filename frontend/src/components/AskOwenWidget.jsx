@@ -101,7 +101,7 @@ export default function AskOwenWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 no-print">
+    <div className="fixed bottom-20 md:bottom-4 right-3 md:right-4 z-50 no-print">
       {open ? (
         <div className="w-[calc(100vw-24px)] max-w-[370px] h-[min(500px,78vh)] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
           <div className="bg-[#1E293B] text-white px-4 py-3 flex items-center justify-between">

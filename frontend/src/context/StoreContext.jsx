@@ -71,7 +71,7 @@ export function StoreProvider({ children }) {
         setUser(null);
         return;
       }
-      let role = 'customer';
+      let role = fbUser.email?.toLowerCase() === 'admin@taataowen.com' ? 'admin' : 'customer';
       try {
         const snap = await getDoc(doc(db, 'users', fbUser.uid));
         if (snap.exists() && snap.data().role) role = snap.data().role;
@@ -231,13 +231,14 @@ export function StoreProvider({ children }) {
       showToast('Signed in successfully!');
       return;
     }
+    const isAdminEmail = email?.trim().toLowerCase() === 'admin@taataowen.com';
     setUser({
       uid: `demo-${Date.now()}`,
       email,
       name: email.split('@')[0],
-      role: demoRole,
+      role: isAdminEmail ? 'admin' : demoRole,
     });
-    showToast(`Signed in (${demoRole})`);
+    showToast(`Signed in (${isAdminEmail ? 'admin' : demoRole})`);
   };
 
   const register = async (name, email, password) => {

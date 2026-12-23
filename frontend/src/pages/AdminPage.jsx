@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   Package,
@@ -13,6 +14,7 @@ import {
   Wifi,
   WifiOff,
   Link2,
+  ShieldAlert,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { API_BASE, CATEGORIES, buildWhatsappLink, formatUGX } from '../lib/constants';
@@ -30,7 +32,12 @@ export default function AdminPage() {
     settings,
     setSettings,
     showToast,
+    user,
   } = useStore();
+
+  const isAdmin =
+    Boolean(user) &&
+    (user.role === 'admin' || user.email?.toLowerCase() === 'admin@taataowen.com');
 
   const [tab, setTab] = useState('paid_orders');
   const [prodSearch, setProdSearch] = useState('');
@@ -175,10 +182,32 @@ export default function AdminPage() {
     setEditing(null);
   };
 
+  if (!isAdmin) {
+    return (
+      <main className="max-w-lg mx-auto px-4 py-16 text-center">
+        <div className="bg-white rounded-2xl p-8 shadow-card border border-sky-100 space-y-4">
+          <div className="w-14 h-14 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center mx-auto">
+            <ShieldAlert className="w-7 h-7" />
+          </div>
+          <h1 className="text-xl font-extrabold text-slate-900">Admin Access Required</h1>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Please sign in with the authorized administrator account (<strong>admin@taataowen.com</strong>) to access the management console.
+          </p>
+          <Link
+            to="/account"
+            className="inline-block bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm px-6 py-2.5 rounded-full transition"
+          >
+            Go to Sign In
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="max-w-7xl mx-auto px-3 sm:px-4 py-5 space-y-4">
       {/* Header + SMS Bridge Health Badge */}
-      <div className="bg-[#1E293B] text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#0C4A6E] via-[#0369A1] to-[#0284C7] text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-widest text-[#F68B1E]">Taata Owen Supermarket</span>
           <h1 className="text-xl font-extrabold">Admin & Mobile Money Reconciliation Console</h1>

@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import AskOwenWidget from './components/AskOwenWidget';
+import MobileBottomNav from './components/MobileBottomNav';
 import HomePage from './pages/HomePage';
 import CategoryPage from './pages/CategoryPage';
 import ProductDetailPage from './pages/ProductDetailPage';
@@ -24,7 +25,7 @@ export default function App() {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7FA] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#F0F9FF] overflow-x-clip pb-16 md:pb-0">
       <Header />
       <div className="flex-1">
         <Routes>
@@ -44,6 +45,7 @@ export default function App() {
       <Footer />
       <CartDrawer />
       <AskOwenWidget />
+      <MobileBottomNav />
 
       {toast && (
         <div

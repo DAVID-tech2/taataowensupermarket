@@ -16,9 +16,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#1E293B] text-slate-300 mt-10 no-print">
+    <footer className="bg-[#0C4A6E] text-sky-50 mt-10 no-print">
       {/* Newsletter strip */}
-      <div className="bg-[#0F172A] border-b border-slate-800">
+      <div className="bg-gradient-to-r from-[#082F49] via-[#0C4A6E] to-[#0369A1] border-b border-sky-800/60">
         <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
