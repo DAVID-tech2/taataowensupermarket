@@ -281,6 +281,12 @@ export function StoreProvider({ children }) {
   const logout = async () => {
     if (isFirebaseConfigured && auth) await signOut(auth);
     setUser(null);
+    setOrders([]);
+    setAddresses([]);
+    setWishlist([]);
+    localStorage.removeItem('tos_orders');
+    localStorage.removeItem('tos_addresses');
+    localStorage.removeItem('tos_wishlist');
     showToast('Signed out');
   };
 

@@ -107,6 +107,8 @@ export default function AccountPage() {
   }
 
   const savedItems = products.filter((p) => wishlist.includes(p.id));
+  // Strictly show only orders belonging to the currently signed-in user
+  const myOrders = orders.filter((o) => Boolean(o.userId) && o.userId === user.uid);
 
   return (
     <main className="max-w-6xl mx-auto px-3 sm:px-4 py-6">
@@ -127,7 +129,7 @@ export default function AccountPage() {
 
       <div className="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
         {[
-          { id: 'orders', label: `Orders (${orders.length})`, icon: Package },
+          { id: 'orders', label: `Orders (${myOrders.length})`, icon: Package },
           { id: 'wishlist', label: `Saved Items (${savedItems.length})`, icon: Heart },
           { id: 'addresses', label: `Addresses (${addresses.length})`, icon: MapPin },
         ].map((t) => (
@@ -145,12 +147,12 @@ export default function AccountPage() {
 
       {tab === 'orders' && (
         <div className="space-y-3">
-          {orders.length === 0 ? (
+          {myOrders.length === 0 ? (
             <div className="bg-white rounded-2xl p-10 text-center text-sm text-slate-500 shadow-card">
               No orders yet. <Link to="/" className="text-[#F68B1E] font-bold">Start shopping →</Link>
             </div>
           ) : (
-            orders.map((o) => (
+            myOrders.map((o) => (
               <div key={o.orderRef} className="bg-white rounded-2xl p-4 shadow-card border border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="font-mono font-extrabold text-[#F68B1E] text-sm">{o.orderRef}</div>
