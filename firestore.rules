@@ -22,12 +22,19 @@ rules_version = '2';
 //     - stock: int/number (optional, 0..1000000)
 //     - isFlashSale: bool (optional)
 //     - isTopSelling: bool (optional)
+//     - isFeatured: bool (optional)
+//     - isNewArrival: bool (optional)
+//     - isRestaurant: bool (optional)
+//     - isPizzaLarge: bool (optional)
+//     - priceEstimated: bool (optional)
 //     - isActive: bool (optional)
 //     - unit: string (optional, 0..50)
 //     - variants: list (optional, max 50 items)
 //     - imageUrl: string | null (optional, valid URL or /path, <= 2048)
 //     - localImage: string | null (optional, valid URL or /path, <= 2048)
 //     - images: list (optional, max 20 items)
+//     - photoSource: string (optional, 0..500)
+//     - imagekitFileId: string (optional, 0..200)
 //     - description: string (optional, 0..4000)
 //     - specs: map (optional, max 40 keys)
 //     - source: string (optional, 0..100)
@@ -285,9 +292,11 @@ service cloud.firestore {
       return hasOnlyAllowedFields([
           'id', 'slug', 'name', 'brand', 'category', 'categoryName',
           'subcategory', 'price', 'oldPrice', 'discountPercent', 'rating',
-          'reviewCount', 'stock', 'isFlashSale', 'isTopSelling', 'isActive',
-          'unit', 'variants', 'imageUrl', 'localImage', 'images',
-          'description', 'specs', 'source', 'createdAt', 'updatedAt'
+          'reviewCount', 'stock', 'isFlashSale', 'isTopSelling', 'isFeatured',
+          'isNewArrival', 'isRestaurant', 'isPizzaLarge', 'priceEstimated',
+          'isActive', 'unit', 'variants', 'imageUrl', 'localImage', 'images',
+          'photoSource', 'imagekitFileId', 'description', 'specs', 'source',
+          'createdAt', 'updatedAt'
         ]) &&
         hasRequiredFields(['name', 'price', 'category']) &&
         isValidOptionalString(data, 'id', 1, 128) &&
@@ -305,12 +314,19 @@ service cloud.firestore {
         isValidOptionalNumber(data, 'stock', 0, 1000000) &&
         isValidOptionalBool(data, 'isFlashSale') &&
         isValidOptionalBool(data, 'isTopSelling') &&
+        isValidOptionalBool(data, 'isFeatured') &&
+        isValidOptionalBool(data, 'isNewArrival') &&
+        isValidOptionalBool(data, 'isRestaurant') &&
+        isValidOptionalBool(data, 'isPizzaLarge') &&
+        isValidOptionalBool(data, 'priceEstimated') &&
         isValidOptionalBool(data, 'isActive') &&
         isValidOptionalString(data, 'unit', 0, 50) &&
         isValidOptionalList(data, 'variants', 50) &&
         isValidOptionalUrl(data, 'imageUrl') &&
         isValidOptionalUrl(data, 'localImage') &&
         isValidOptionalList(data, 'images', 20) &&
+        isValidOptionalString(data, 'photoSource', 0, 500) &&
+        isValidOptionalString(data, 'imagekitFileId', 0, 200) &&
         isValidOptionalString(data, 'description', 0, 4000) &&
         isValidOptionalMap(data, 'specs', 40) &&
         isValidOptionalString(data, 'source', 0, 100) &&

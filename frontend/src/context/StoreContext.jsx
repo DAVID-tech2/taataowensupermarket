@@ -10,7 +10,7 @@ import {
   signInWithPopup,
   signOut,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
 
 const StoreContext = createContext(null);
 
@@ -366,26 +366,137 @@ export function StoreProvider({ children }) {
     showToast('Signed out');
   };
 
-  // Admin catalog helpers
-  const upsertProduct = (prod) => {
-    setProducts((prev) => {
-      const exists = prev.some((p) => p.id === prod.id);
-      if (exists) return prev.map((p) => (p.id === prod.id ? { ...p, ...prod } : p));
-      return [{ ...prod, id: prod.id || `prod-${Date.now()}` }, ...prev];
-    });
-    showToast('Product saved!');
-  };
+  // Live real-time sync from Cloud Firestore `products` so EVERY phone/browser sees Admin edits immediately
+  useEffect(() => {
+    if (!isFirebaseConfigured || !db) return;
+    const unsub = onSnapshot(
+      collection(db, 'products'),
+      (snap) => {
+        if (snap.empty) return;
+        const remoteMap = new Map();
+        snap.forEach((docSnap) => {
+          remoteMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
+        });
 
-  const deleteProduct = (id) => {
-    setProducts((prev) => prev.filter((p) => p.id !== id));
-    showToast('Product deleted');
-  };
-
-  const toggleProductFlag = (id, flag) => {
-    setProducts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, [flag]: !p[flag] } : p))
+        setProducts((prev) => {
+          const base = [...restaurantMenu, ...seedProducts];
+          const byId = new Map(base.map((p) => [p.id, p]));
+          // Apply any previous local state first for smooth transition
+          for (const p of prev) {
+            if (!byId.has(p.id)) byId.set(p.id, p);
+          }
+          // Firestore ALWAYS wins for every doc stored remotely
+          for (const [id, remote] of remoteMap.entries()) {
+            const existing = byId.get(id) || {};
+            if (remote.isActive === false) {
+              byId.delete(id);
+            } else {
+              byId.set(id, { ...existing, ...remote, id });
+            }
+          }
+          return Array.from(byId.values());
+        });
+      },
+      (err) => {
+        console.warn('[Firestore products listener]', err.message);
+      }
     );
-    showToast('Product visibility updated!');
+    return () => unsub();
+  }, []);
+
+  // Admin catalog helpers — persist straight to Cloud Firestore so ALL devices update live
+  const upsertProduct = async (prod) => {
+    const id = prod.id || `prod-${Date.now()}`;
+    const fullProd = {
+      ...prod,
+      id,
+      name: String(prod.name || 'Unnamed Product').slice(0, 200),
+      category: String(prod.category || 'supermarket-groceries'),
+      price: Number(prod.price) || 0,
+      oldPrice: prod.oldPrice ? Number(prod.oldPrice) : null,
+      stock: Number(prod.stock) || 0,
+      isActive: prod.isActive !== false,
+      updatedAt: new Date().toISOString(),
+    };
+    setProducts((prev) => {
+      const exists = prev.some((p) => p.id === id);
+      if (exists) return prev.map((p) => (p.id === id ? { ...p, ...fullProd } : p));
+      return [fullProd, ...prev];
+    });
+    if (isFirebaseConfigured && db) {
+      try {
+        await setDoc(doc(db, 'products', id), {
+          id,
+          name: fullProd.name,
+          brand: fullProd.brand || 'Taata Owen',
+          category: fullProd.category,
+          categoryName: fullProd.categoryName || '',
+          subcategory: fullProd.subcategory || '',
+          price: fullProd.price,
+          oldPrice: fullProd.oldPrice,
+          discountPercent: fullProd.discountPercent || 0,
+          stock: fullProd.stock,
+          unit: fullProd.unit || 'Standard',
+          isFlashSale: Boolean(fullProd.isFlashSale),
+          isTopSelling: Boolean(fullProd.isTopSelling),
+          isFeatured: Boolean(fullProd.isFeatured),
+          isNewArrival: Boolean(fullProd.isNewArrival),
+          isActive: true,
+          imageUrl: fullProd.imageUrl || fullProd.localImage || '/logo.jpg',
+          localImage: fullProd.localImage || fullProd.imageUrl || '/logo.jpg',
+          updatedAt: fullProd.updatedAt,
+        }, { merge: true });
+        showToast('Product saved globally (all devices updated)!');
+      } catch (err) {
+        showToast(`Saved locally only — Firestore error: ${err.message}`, 'error');
+      }
+    } else {
+      showToast('Product saved!');
+    }
+  };
+
+  const deleteProduct = async (id) => {
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+    if (isFirebaseConfigured && db) {
+      try {
+        await setDoc(doc(db, 'products', id), { isActive: false, updatedAt: new Date().toISOString() }, { merge: true });
+        showToast('Product removed globally!');
+      } catch (err) {
+        showToast(`Delete sync error: ${err.message}`, 'error');
+      }
+    } else {
+      showToast('Product deleted');
+    }
+  };
+
+  const toggleProductFlag = async (id, flag) => {
+    const current = products.find((p) => p.id === id);
+    if (!current) return;
+    const nextVal = !current[flag];
+    setProducts((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, [flag]: nextVal } : p))
+    );
+    if (isFirebaseConfigured && db) {
+      try {
+        await setDoc(
+          doc(db, 'products', id),
+          {
+            id,
+            name: String(current.name || 'Product').slice(0, 200),
+            category: String(current.category || 'supermarket-groceries'),
+            price: Number(current.price) || 0,
+            [flag]: nextVal,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        );
+        showToast('Saved live! Every phone & browser will see this update.');
+      } catch (err) {
+        showToast(`Sync failed: ${err.message}`, 'error');
+      }
+    } else {
+      showToast('Product visibility updated!');
+    }
   };
 
   const value = {
