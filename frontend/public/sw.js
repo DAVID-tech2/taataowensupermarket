@@ -1,5 +1,5 @@
-const CACHE_NAME = 'taata-owen-v1';
-const APP_SHELL = ['/', '/index.html', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'taata-owen-v2';
+const APP_SHELL = ['/', '/index.html', '/manifest.json', '/logo.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -17,21 +17,19 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-first so updated photos & builds always show immediately (fallback to cache offline)
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || request.url.includes('/api/')) return;
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((res) => {
-          if (res && res.ok && request.url.startsWith(self.location.origin)) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(request, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
+    fetch(request)
+      .then((res) => {
+        if (res && res.ok && request.url.startsWith(self.location.origin)) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(request, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(request))
   );
 });
