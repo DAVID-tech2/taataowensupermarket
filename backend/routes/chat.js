@@ -160,7 +160,7 @@ function buildSmartFallback({ trimmed, matchedProducts, orderInfo, orderRefMatch
     return 'For **MTN MoMoPay**, standard MTN sending tariffs apply. Dial `*165*3#` and enter our merchant code with the exact UGX order total.';
   }
   if (/\b(deliver|fee|boda|shipping|pickup|where are you|location|address|open|hours|close)\b/.test(lower)) {
-    return 'We deliver across **Kampala & Mukono**. At checkout you pay **ONLY for products** — delivery fee is agreed with support via call/WhatsApp after order placement. **In-store pickup is FREE**! Open daily **7:30 AM – 10:00 PM**.';
+    return 'We deliver across **Jinja City & the Busoga region** (Njeru, Bugembe, Mpumudde, Kakira, Mafubira, Iganga, Kamuli, Mayuge & surrounding areas). At checkout you pay **ONLY for products** — delivery fee is agreed with support via call/WhatsApp after order placement. **In-store pickup in Jinja is FREE**! Open daily **7:30 AM – 10:00 PM**.';
   }
   if (/\b(pay|momo|mtn|airtel|merchant|code|cash)\b/.test(lower)) {
     return `You can pay via:\n• **MTN MoMoPay:** Dial \`*165*3#\` • Code: \`${process.env.MTN_MERCHANT_CODE || '123456'}\` *(standard MTN tariffs apply)*\n• **Airtel Money Pay:** Dial \`*185*9#\` • Code: \`${process.env.AIRTEL_MERCHANT_CODE || '6543210'}\` *(free of network fees)*\n• **WhatsApp Order** (+${whatsapp})`;
@@ -196,7 +196,7 @@ router.post('/', async (req, res) => {
   }
 
   const systemPrompt = [
-    'You are "Ask Owen", the intelligent shopping assistant for Taata Owen Supermarket (Kampala / Mukono, Uganda).',
+    'You are "Ask Owen", the intelligent shopping assistant for Taata Owen Supermarket, located in Jinja City serving the entire Busoga region (Njeru, Bugembe, Mpumudde, Mafubira, Kakira, Iganga, Kamuli, Mayuge, Bugiri & surrounding areas), Uganda.',
     'CRITICAL RULES:',
     '1. Answer ONLY what the customer actually asked — directly, accurately, and concisely. Do NOT dump unrelated store boilerplate unless relevant to the question.',
     '2. Ground every product, price (UGX), stock count, and discount strictly in the RETRIEVED CATALOG MATCHES below. Never invent prices or products.',

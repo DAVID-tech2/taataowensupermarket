@@ -5,8 +5,8 @@ export const STORE_INFO = {
   shortName: 'Taata Owen',
   phone: import.meta.env.VITE_STORE_PHONE || '+256703427192',
   whatsapp: import.meta.env.VITE_STORE_WHATSAPP || '256703427192',
-  location: 'Kampala & Mukono, Uganda',
-  address: 'Plot 14, Jinja Road Highway, Mukono / Kampala',
+  location: 'Jinja & Busoga Region, Uganda',
+  address: 'Main Street, Jinja City (Serving Busoga Region)',
   hours: 'Open Daily: 7:30 AM – 10:00 PM',
   mtnMerchantCode: import.meta.env.VITE_MTN_MERCHANT_CODE || '123456',
   airtelMerchantCode: import.meta.env.VITE_AIRTEL_MERCHANT_CODE || '654321',
@@ -32,7 +32,7 @@ export const CATEGORIES = [
 export const DEFAULT_BANNERS = [
   {
     id: 'banner-1',
-    eyebrow: 'FLASH SALES • KAMPALA & MUKONO',
+    eyebrow: 'FLASH SALES • JINJA & BUSOGA REGION',
     title: 'Everyday Essentials, Unbeatable UGX Prices',
     subtitle: 'Stock up on cooking oil, sugar, rice, drinks & household supplies. Pay only for products at checkout — agree delivery fee after!',
     cta: 'Shop Flash Sales',
@@ -65,7 +65,7 @@ export const DEFAULT_BANNERS = [
 export const DEFAULT_COUPONS = [
   { code: 'OWEN5', type: 'percent', value: 5, minSpend: 30000, label: '5% off orders above UGX 30,000' },
   { code: 'WELCOME2000', type: 'fixed', value: 2000, minSpend: 20000, label: 'UGX 2,000 off your first basket' },
-  { code: 'MUKONO10', type: 'percent', value: 10, minSpend: 80000, label: '10% off bulk orders above UGX 80,000' },
+  { code: 'JINJA10', type: 'percent', value: 10, minSpend: 80000, label: '10% off bulk orders above UGX 80,000' },
 ];
 
 export function formatUGX(amount) {

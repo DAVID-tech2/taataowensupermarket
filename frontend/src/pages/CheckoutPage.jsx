@@ -304,7 +304,7 @@ export default function CheckoutPage() {
                 required
                 value={deliveryLocation}
                 onChange={(e) => setDeliveryLocation(e.target.value)}
-                placeholder="e.g. Seeta Shell Stage, opposite Centenary Bank, blue gate"
+                placeholder="e.g. Bugembe, Mpumudde, Njeru, Kakira, Iganga Rd — near stage/landmark"
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#F68B1E]"
               />
             </div>

@@ -25,13 +25,25 @@ function loadLS(key, fallback) {
 export function StoreProvider({ children }) {
   // Catalog (editable from Admin Dashboard)
   const [products, setProducts] = useState(() => loadLS('tos_products', seedProducts));
-  const [banners, setBanners] = useState(() => loadLS('tos_banners', DEFAULT_BANNERS));
-  const [coupons, setCoupons] = useState(() => loadLS('tos_coupons', DEFAULT_COUPONS));
+  const [banners, setBanners] = useState(() => {
+    const saved = loadLS('tos_banners', DEFAULT_BANNERS);
+    return Array.isArray(saved) && saved.some((b) => /kampala|mukono/i.test(b.eyebrow || ''))
+      ? DEFAULT_BANNERS
+      : saved;
+  });
+  const [coupons, setCoupons] = useState(() => {
+    const saved = loadLS('tos_coupons', DEFAULT_COUPONS);
+    return Array.isArray(saved) && saved.some((c) => c.code === 'MUKONO10')
+      ? DEFAULT_COUPONS
+      : saved;
+  });
   const [settings, setSettings] = useState(() => {
     const saved = loadLS('tos_settings', STORE_INFO);
     return {
       ...STORE_INFO,
       ...saved,
+      location: saved?.location && !/kampala|mukono/i.test(saved.location) ? saved.location : STORE_INFO.location,
+      address: saved?.address && !/kampala|mukono/i.test(saved.address) ? saved.address : STORE_INFO.address,
       phone: saved?.phone && saved.phone !== '+256700000000' ? saved.phone : STORE_INFO.phone,
       whatsapp: saved?.whatsapp && saved.whatsapp !== '256700000000' ? saved.whatsapp : STORE_INFO.whatsapp,
       mtnMerchantCode:

@@ -15,7 +15,7 @@ export default function HelpPage() {
       <section id="delivery" className="bg-white rounded-2xl p-5 shadow-card border border-slate-100 space-y-2">
         <h2 className="font-bold text-slate-900 flex items-center gap-2"><Truck className="w-5 h-5 text-[#F68B1E]" /> How Delivery Fees Work</h2>
         <p className="text-xs text-slate-600 leading-relaxed">
-          At checkout, you pay <strong>ONLY for the products</strong>. We do NOT charge fixed online delivery fees because rider rates vary across Kampala & Mukono zones. Immediately after your order is placed, our support team calls or WhatsApps you to agree on a fair boda/rider fee and confirm dispatch time. <strong>In-store pickup is always FREE.</strong>
+          At checkout, you pay <strong>ONLY for the products</strong>. We do NOT charge fixed online delivery fees because rider rates vary across Jinja City, Njeru, Bugembe, Kakira, Mpumudde, Iganga, Kamuli, Mayuge, and surrounding Busoga areas. Immediately after your order is placed, our support team calls or WhatsApps you to agree on a fair boda/rider fee and confirm dispatch time. <strong>In-store pickup is always FREE.</strong>
         </p>
       </section>
 

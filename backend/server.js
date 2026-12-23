@@ -100,7 +100,7 @@ app.get('/api/config/public', (_req, res) => {
     storeName: process.env.STORE_NAME || 'Taata Owen Supermarket',
     storePhone: process.env.STORE_PHONE || '+256703427192',
     storeWhatsapp: process.env.WHATSAPP_SUPPORT_NUMBER || process.env.STORE_WHATSAPP || '256703427192',
-    storeLocation: process.env.STORE_LOCATION || 'Kampala / Mukono, Uganda',
+    storeLocation: process.env.STORE_LOCATION || 'Jinja & Busoga Region, Uganda',
     mtnMerchantCode: process.env.MTN_MERCHANT_CODE || '123456',
     airtelMerchantCode: process.env.AIRTEL_MERCHANT_CODE || '6543210',
     checkoutNotice:

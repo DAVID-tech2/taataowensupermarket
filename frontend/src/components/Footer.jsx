@@ -28,7 +28,7 @@ export default function Footer() {
             />
             <div>
               <h3 className="text-white font-bold text-sm sm:text-base">New to Taata Owen Supermarket?</h3>
-              <p className="text-xs text-slate-400">Get weekly Kampala & Mukono grocery deals straight to your inbox.</p>
+              <p className="text-xs text-slate-400">Get weekly Jinja & Busoga grocery deals straight to your inbox.</p>
             </div>
           </div>
           <form onSubmit={handleSubscribe} className="flex w-full md:w-auto gap-2">
@@ -109,7 +109,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-slate-800 py-4 text-center text-[11px] text-slate-500">
-        © {new Date().getFullYear()} Taata Owen Supermarket • Kampala & Mukono, Uganda. All rights reserved.
+        © {new Date().getFullYear()} Taata Owen Supermarket • Jinja & Busoga Region, Uganda. All rights reserved.
       </div>
     </footer>
   );

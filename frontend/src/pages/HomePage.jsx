@@ -212,7 +212,7 @@ export default function HomePage() {
       {/* Top Selling Items */}
       <ProductShelf
         title="Top Selling Items"
-        subtitle="Kampala & Mukono favorites"
+        subtitle="Jinja & Busoga favorites"
         products={topSelling}
         seeAllLink="/search?sort=popular"
       />
