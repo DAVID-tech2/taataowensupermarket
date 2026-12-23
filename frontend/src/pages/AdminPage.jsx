@@ -64,12 +64,14 @@ export default function AdminPage() {
 
   const fetchAdminDashboard = async () => {
     try {
-      setApiError('');
       const headers = {};
-      if (isFirebaseConfigured && auth?.currentUser) {
-        const idToken = await auth.currentUser.getIdToken(true);
+      if (isFirebaseConfigured) {
+        // Wait for Firebase Auth to restore currentUser before calling protected route
+        if (!auth?.currentUser) return;
+        const idToken = await auth.currentUser.getIdToken();
         headers.Authorization = `Bearer ${idToken}`;
       }
+      setApiError('');
       const res = await fetch(`${API_BASE}/api/admin/dashboard`, { headers });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
@@ -92,10 +94,11 @@ export default function AdminPage() {
   };
 
   useEffect(() => {
+    if (!user?.uid) return;
     fetchAdminDashboard();
     const id = setInterval(fetchAdminDashboard, 30000);
     return () => clearInterval(id);
-  }, []);
+  }, [user?.uid]);
 
   // Strictly live backend orders & reconciliation data
   const allOrders = backendOrders;
