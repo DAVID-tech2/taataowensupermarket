@@ -35,9 +35,7 @@ export default function AdminPage() {
     user,
   } = useStore();
 
-  const isAdmin =
-    Boolean(user) &&
-    (user.role === 'admin' || user.email?.toLowerCase() === 'admin@taataowen.com');
+  const isAdmin = Boolean(user) && (user.role === 'admin' || user.hasAdminClaim === true);
 
   const [tab, setTab] = useState('paid_orders');
   const [prodSearch, setProdSearch] = useState('');
@@ -194,7 +192,7 @@ export default function AdminPage() {
           </div>
           <h1 className="text-xl font-extrabold text-slate-900">Admin Access Required</h1>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Please sign in with the authorized administrator account (<strong>admin@taataowen.com</strong>) to access the management console.
+            You do not have permission to view this page. Please sign in with an authorized administrator account.
           </p>
           <Link
             to="/account"

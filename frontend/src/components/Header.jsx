@@ -55,9 +55,7 @@ export default function Header() {
     navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
   };
 
-  const isAdmin =
-    Boolean(user) &&
-    (user.role === 'admin' || user.email?.toLowerCase() === 'admin@taataowen.com');
+  const isAdmin = Boolean(user) && (user.role === 'admin' || user.hasAdminClaim === true);
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-sky-100 no-print">
