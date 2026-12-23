@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import seedProducts from '../data/products.json';
+import restaurantMenu from '../data/restaurantMenu.json';
 import { DEFAULT_BANNERS, DEFAULT_COUPONS, STORE_INFO } from '../lib/constants';
 import { auth, db, googleProvider, isFirebaseConfigured } from '../lib/firebase';
 import {
@@ -23,8 +24,21 @@ function loadLS(key, fallback) {
 }
 
 export function StoreProvider({ children }) {
-  // Catalog (editable from Admin Dashboard)
-  const [products, setProducts] = useState(() => loadLS('tos_products', seedProducts));
+  // Catalog (editable from Admin Dashboard) — merges Supermarket + Restaurant items cleanly
+  const [products, setProducts] = useState(() => {
+    const saved = loadLS('tos_products', seedProducts);
+    const hasRestaurant = Array.isArray(saved) && saved.some((p) => p.category === 'restaurant' || p.isRestaurant);
+    if (!hasRestaurant) return [...restaurantMenu, ...(Array.isArray(saved) ? saved : seedProducts)];
+    return saved;
+  });
+  // Tue/Fri Pizza Promo control: 'auto' (Tue=2, Fri=5), 'on' (force active), 'off' (force off)
+  const [pizzaPromoMode, setPizzaPromoMode] = useState(() => loadLS('tos_pizza_promo_mode', 'auto'));
+  const isPizzaPromoActive = useMemo(() => {
+    if (pizzaPromoMode === 'on') return true;
+    if (pizzaPromoMode === 'off') return false;
+    const day = new Date().getDay(); // 2 = Tuesday, 5 = Friday
+    return day === 2 || day === 5;
+  }, [pizzaPromoMode]);
   const [banners, setBanners] = useState(() => {
     const saved = loadLS('tos_banners', DEFAULT_BANNERS);
     return Array.isArray(saved) && saved.some((b) => /kampala|mukono/i.test(b.eyebrow || ''))
@@ -77,6 +91,7 @@ export function StoreProvider({ children }) {
 
   // Persist to localStorage
   useEffect(() => localStorage.setItem('tos_products', JSON.stringify(products)), [products]);
+  useEffect(() => localStorage.setItem('tos_pizza_promo_mode', JSON.stringify(pizzaPromoMode)), [pizzaPromoMode]);
   useEffect(() => localStorage.setItem('tos_banners', JSON.stringify(banners)), [banners]);
   useEffect(() => localStorage.setItem('tos_coupons', JSON.stringify(coupons)), [coupons]);
   useEffect(() => localStorage.setItem('tos_settings', JSON.stringify(settings)), [settings]);
@@ -126,19 +141,20 @@ export function StoreProvider({ children }) {
     }, 2800);
   };
 
-  // Cart actions
+  // Cart actions (includes Tue/Fri Large Pizza BOGO auto-add rule)
   const addToCart = (product, qty = 1, variant = null) => {
     const selectedVariant = variant || product.unit || 'Standard';
+    const isLargePizza =
+      Boolean(product.isPizzaLarge) ||
+      (product.category === 'restaurant' && /pizza/i.test(product.name) && /large/i.test(product.name));
+
     setCart((prev) => {
-      const idx = prev.findIndex((i) => i.id === product.id && i.variant === selectedVariant);
+      let next = [...prev];
+      const idx = next.findIndex((i) => i.id === product.id && i.variant === selectedVariant);
       if (idx >= 0) {
-        const next = [...prev];
         next[idx] = { ...next[idx], qty: Math.min(99, next[idx].qty + qty) };
-        return next;
-      }
-      return [
-        ...prev,
-        {
+      } else {
+        next.push({
           id: product.id,
           name: product.name,
           brand: product.brand,
@@ -147,11 +163,40 @@ export function StoreProvider({ children }) {
           image: product.localImage || product.imageUrl,
           variant: selectedVariant,
           category: product.category,
+          isRestaurant: Boolean(product.isRestaurant || product.category === 'restaurant'),
           qty,
-        },
-      ];
+        });
+      }
+
+      // Auto-add zero-cost Free Small Pizza on Tuesday/Friday (or when forced ON in /admin)
+      if (isLargePizza && isPizzaPromoActive) {
+        const promoId = 'promo-free-small-pizza';
+        const pIdx = next.findIndex((i) => i.id === promoId);
+        if (pIdx >= 0) {
+          next[pIdx] = { ...next[pIdx], qty: Math.min(99, next[pIdx].qty + qty) };
+        } else {
+          next.push({
+            id: promoId,
+            name: 'Free Small Pizza (Tue/Fri Promo)',
+            brand: 'Taata Owen Restaurant',
+            price: 0,
+            oldPrice: 20000,
+            image: '/restaurant/pizza.jpg',
+            variant: 'Promo Gift',
+            category: 'restaurant',
+            isRestaurant: true,
+            isPromoGift: true,
+            qty,
+          });
+        }
+      }
+      return next;
     });
-    showToast(`Added "${product.name.slice(0, 28)}..." to cart`);
+    showToast(
+      isLargePizza && isPizzaPromoActive
+        ? 'Large Pizza added + FREE Small Pizza (Tue/Fri Promo)!'
+        : `Added "${product.name.slice(0, 28)}..." to cart`
+    );
   };
 
   const updateCartQty = (id, variant, qty) => {
@@ -320,6 +365,9 @@ export function StoreProvider({ children }) {
   const value = {
     products,
     setProducts,
+    pizzaPromoMode,
+    setPizzaPromoMode,
+    isPizzaPromoActive,
     banners,
     setBanners,
     coupons,

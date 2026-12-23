@@ -52,8 +52,10 @@ export default function CheckoutPage() {
   const [deliveryLocation, setDeliveryLocation] = useState('');
   const [network, setNetwork] = useState('MTN'); // 'MTN' | 'AIRTEL'
   const [payerPhone, setPayerPhone] = useState('');
+  const [kitchenNotes, setKitchenNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
+  const hasRestaurantItems = cart.some((i) => i.category === 'restaurant' || i.isRestaurant);
 
   // Step 2 live session state
   const [session, setSession] = useState(null);
@@ -139,6 +141,7 @@ export default function CheckoutPage() {
           network,
           payerPhone: payerPhone.trim(),
           items: itemsCopy.map((i) => ({ id: i.id, name: i.name, variant: i.variant, qty: i.qty })),
+          kitchenNotes: kitchenNotes.trim(),
         }),
       });
       const data = await res.json();
@@ -308,6 +311,18 @@ export default function CheckoutPage() {
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#F68B1E]"
               />
             </div>
+
+            {hasRestaurantItems && (
+              <div>
+                <label className="text-xs font-semibold text-slate-700">Kitchen / Prep Notes (Restaurant Items)</label>
+                <input
+                  value={kitchenNotes}
+                  onChange={(e) => setKitchenNotes(e.target.value)}
+                  placeholder="e.g. no chili, extra sauce, well done chips..."
+                  className="mt-1 w-full rounded-xl border border-orange-300 bg-orange-50/40 px-3.5 py-2.5 text-sm outline-none focus:border-[#F68B1E]"
+                />
+              </div>
+            )}
 
             <div>
               <label className="text-xs font-semibold text-slate-700 mb-2 block">Choose Payment Network *</label>

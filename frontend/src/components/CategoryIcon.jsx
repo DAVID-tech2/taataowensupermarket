@@ -11,6 +11,7 @@ import {
   Baby,
   SprayCan,
   BadgeCheck,
+  UtensilsCrossed,
 } from 'lucide-react';
 
 const ICONS = {
@@ -25,6 +26,7 @@ const ICONS = {
   Baby,
   SprayCan,
   BadgeCheck,
+  UtensilsCrossed,
 };
 
 export default function CategoryIcon({ name, className = 'w-4 h-4' }) {

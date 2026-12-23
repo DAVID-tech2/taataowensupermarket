@@ -48,6 +48,18 @@ export function createMomoCheckoutRouter({ db, firebaseAuth, seedProducts = [] }
 
     for (const item of items) {
       const qty = Math.max(1, Math.min(200, Math.round(Number(item.qty || item.quantity || 1))));
+      // Zero-cost promo gift line item (Tue/Fri Large Pizza BOGO)
+      if (item.id === 'promo-free-small-pizza') {
+        normalizedItems.push({
+          id: 'promo-free-small-pizza',
+          name: 'Free Small Pizza (Tue/Fri Promo)',
+          variant: 'Promo Gift',
+          unitPrice: 0,
+          qty,
+          lineTotal: 0,
+        });
+        continue;
+      }
       let unitPrice = 0;
       let name = item.name || 'Item';
 
@@ -111,6 +123,7 @@ export function createMomoCheckoutRouter({ db, firebaseAuth, seedProducts = [] }
         network,
         payerPhone,
         items,
+        kitchenNotes = '',
       } = req.body || {};
 
       if (!customerName || !String(customerName).trim() || String(customerName).trim().length > 100) {
@@ -150,6 +163,7 @@ export function createMomoCheckoutRouter({ db, firebaseAuth, seedProducts = [] }
         sessionToken,
         customerName: String(customerName).trim(),
         deliveryLocation: String(deliveryLocation).trim(),
+        kitchenNotes: String(kitchenNotes || '').trim().slice(0, 300),
         items: normalizedItems,
         totalAmount,
         network: net,

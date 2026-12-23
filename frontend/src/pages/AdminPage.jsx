@@ -33,7 +33,11 @@ export default function AdminPage() {
     setSettings,
     showToast,
     user,
+    pizzaPromoMode,
+    setPizzaPromoMode,
+    isPizzaPromoActive,
   } = useStore();
+  const [prodFilter, setProdFilter] = useState('all'); // 'all' | 'restaurant' | 'estimated'
 
   const isAdmin = Boolean(user) && (user.role === 'admin' || user.hasAdminClaim === true);
 
@@ -117,9 +121,12 @@ export default function AdminPage() {
 
   const filteredProducts = useMemo(() => {
     const q = prodSearch.trim().toLowerCase();
-    if (!q) return products.slice(0, 40);
-    return products.filter((p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)).slice(0, 40);
-  }, [products, prodSearch]);
+    let list = products;
+    if (prodFilter === 'restaurant') list = list.filter((p) => p.category === 'restaurant' || p.isRestaurant);
+    if (prodFilter === 'estimated') list = list.filter((p) => Boolean(p.priceEstimated));
+    if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q));
+    return list.slice(0, 60);
+  }, [products, prodSearch, prodFilter]);
 
   const adminPost = async (url, body) => {
     const headers = { 'Content-Type': 'application/json' };
@@ -294,6 +301,7 @@ export default function AdminPage() {
                     <div className="font-mono font-extrabold text-[#00875A] text-sm">{o.orderId}</div>
                     <div className="font-bold text-slate-900">{o.customerName} • {o.payerPhone}</div>
                     <div className="text-slate-500">{o.deliveryLocation} • {o.network} • TxID: {o.txnId || '—'}</div>
+                    {o.kitchenNotes && <div className="mt-1 text-orange-700 font-semibold">🍳 Kitchen Note: {o.kitchenNotes}</div>}
                   </div>
                   <div className="flex items-center gap-3 flex-wrap">
                     <span className="font-extrabold text-sm">{formatUGX(o.totalAmount)}</span>
@@ -436,13 +444,53 @@ export default function AdminPage() {
       {/* PRODUCTS CRUD */}
       {tab === 'products' && (
         <div className="bg-white rounded-2xl p-4 shadow-card border border-slate-100 space-y-4">
+          {/* Tue/Fri Pizza Promo Override Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-orange-50 border border-orange-200 rounded-xl px-4 py-2.5 text-xs">
+            <div>
+              <strong className="text-slate-900">Tue &amp; Fri Pizza Promo:</strong>{' '}
+              <span className={isPizzaPromoActive ? 'text-[#00875A] font-bold' : 'text-slate-600'}>
+                {isPizzaPromoActive ? 'ACTIVE (Buy 1 Large, Get 1 Small Free)' : 'Inactive today'}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {['auto', 'on', 'off'].map((m) => (
+                <button
+                  key={m}
+                  onClick={() => setPizzaPromoMode(m)}
+                  className={`px-3 py-1 rounded-full font-bold uppercase text-[10px] ${
+                    pizzaPromoMode === m ? 'bg-[#F68B1E] text-white' : 'bg-white border border-orange-300 text-slate-700'
+                  }`}
+                >
+                  {m === 'auto' ? 'Auto (Tue/Fri)' : m}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <input
-              value={prodSearch}
-              onChange={(e) => setProdSearch(e.target.value)}
-              placeholder="Search products..."
-              className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs w-full sm:w-72 outline-none focus:border-[#F68B1E]"
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                value={prodSearch}
+                onChange={(e) => setProdSearch(e.target.value)}
+                placeholder="Search products..."
+                className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs w-full sm:w-64 outline-none focus:border-[#F68B1E]"
+              />
+              {[
+                { id: 'all', label: 'All' },
+                { id: 'restaurant', label: 'Restaurant Menu' },
+                { id: 'estimated', label: 'Estimated Prices' },
+              ].map((f) => (
+                <button
+                  key={f.id}
+                  onClick={() => setProdFilter(f.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold ${
+                    prodFilter === f.id ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
             <button
               onClick={() =>
                 setEditing({
@@ -502,6 +550,11 @@ export default function AdminPage() {
                     <td className="py-2 flex items-center gap-2">
                       <img src={p.localImage || p.imageUrl} alt="" className="w-9 h-9 object-contain rounded bg-slate-50" />
                       <span className="font-semibold text-slate-800 max-w-xs truncate">{p.name}</span>
+                      {p.priceEstimated && (
+                        <span className="bg-amber-100 text-amber-800 text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0">
+                          EST. PRICE
+                        </span>
+                      )}
                     </td>
                     <td className="py-2 text-slate-500">{p.categoryName}</td>
                     <td className="py-2 font-bold">{formatUGX(p.price)}</td>

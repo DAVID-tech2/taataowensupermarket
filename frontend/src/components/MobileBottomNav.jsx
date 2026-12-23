@@ -1,16 +1,18 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, LayoutGrid, ShoppingCart, Heart, User } from 'lucide-react';
+import { Home, LayoutGrid, ShoppingCart, UtensilsCrossed, User } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export default function MobileBottomNav() {
-  const { pathname, search } = useLocation();
-  const { cartCount, setCartOpen, wishlist } = useStore();
+  const { pathname } = useLocation();
+  const { cartCount, setCartOpen } = useStore();
 
   const isHome = pathname === '/';
-  const isCategories = pathname === '/search' || pathname.startsWith('/category/');
-  const isWishlist = pathname === '/account' && search.includes('wishlist');
-  const isAccount = pathname === '/account' && !search.includes('wishlist');
+  const isCategories =
+    pathname === '/search' ||
+    (pathname.startsWith('/category/') && pathname !== '/category/restaurant');
+  const isRestaurant = pathname === '/restaurant' || pathname === '/category/restaurant';
+  const isAccount = pathname === '/account';
 
   const itemClass = (active) =>
     `flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 text-[10px] font-semibold transition ${
@@ -50,16 +52,9 @@ export default function MobileBottomNav() {
           <span>Cart</span>
         </button>
 
-        <Link to="/account?tab=wishlist" className={itemClass(isWishlist)}>
-          <div className="relative">
-            <Heart className={`w-5 h-5 ${isWishlist ? 'text-sky-600 fill-sky-100' : ''}`} />
-            {wishlist.length > 0 && (
-              <span className="absolute -top-1.5 -right-2 min-w-[14px] h-[14px] px-0.5 rounded-full bg-sky-500 text-white text-[9px] font-bold flex items-center justify-center">
-                {wishlist.length > 9 ? '9+' : wishlist.length}
-              </span>
-            )}
-          </div>
-          <span>Wishlist</span>
+        <Link to="/restaurant" className={itemClass(isRestaurant)}>
+          <UtensilsCrossed className={`w-5 h-5 ${isRestaurant ? 'text-[#F68B1E]' : ''}`} />
+          <span className={isRestaurant ? 'text-[#F68B1E]' : ''}>Restaurant</span>
         </Link>
 
         <Link to="/account" className={itemClass(isAccount)}>

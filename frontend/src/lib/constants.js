@@ -14,8 +14,29 @@ export const STORE_INFO = {
     'At checkout, you pay ONLY for the products. Delivery fees are agreed with our support team via call/WhatsApp after order confirmation. In-store pickup is FREE.',
 };
 
-// Strictly the 11 approved categories (NO Gaming, NO China Mall, NO Phones & Tablets, NO Computing)
+export const RESTAURANT_INFO = {
+  name: 'Taata Owen Restaurant',
+  address: 'Plot 77 Main Street, Jinja City',
+  promoNote: 'Also featured on our Nizam Road promo flyer',
+  hours: 'Open 24/7',
+  phone: '+256 703 427 192',
+  whatsapp: '256703427192',
+  tagline: 'Your satisfaction is our priority',
+  pizzaPromoTitle: 'Buy 1 Large Pizza, Get 1 Small Pizza FREE',
+  pizzaPromoSubtitle: 'Every Tuesday & Friday — auto-added to your cart!',
+  subcategories: [
+    'All',
+    'Combos (T1–T5)',
+    'Burgers & Wraps',
+    'Chicken & Fries',
+    'Pizza & Cake',
+    'Drinks & Snacks',
+  ],
+};
+
+// Strictly approved categories (NO Gaming, NO China Mall, NO Phones & Tablets, NO Computing)
 export const CATEGORIES = [
+  { slug: 'restaurant', name: 'Restaurant', fullName: 'Taata Owen Restaurant', icon: 'UtensilsCrossed', color: 'from-red-500 to-orange-500' },
   { slug: 'supermarket-groceries', name: 'Supermarket', fullName: 'Supermarket / Groceries', icon: 'ShoppingBasket', color: 'from-amber-500 to-orange-600' },
   { slug: 'beverages-drinks', name: 'Beverages', fullName: 'Beverages & Drinks', icon: 'CupSoda', color: 'from-sky-500 to-blue-600' },
   { slug: 'fresh-bakery', name: 'Fresh & Bakery', fullName: 'Fresh & Bakery', icon: 'Croissant', color: 'from-emerald-500 to-green-600' },

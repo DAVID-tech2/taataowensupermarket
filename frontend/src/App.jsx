@@ -14,6 +14,7 @@ import TrackOrderPage from './pages/TrackOrderPage';
 import AccountPage from './pages/AccountPage';
 import HelpPage from './pages/HelpPage';
 import AdminPage from './pages/AdminPage';
+import RestaurantPage from './pages/RestaurantPage';
 import { useStore } from './context/StoreContext';
 
 export default function App() {
@@ -30,6 +31,8 @@ export default function App() {
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/restaurant" element={<RestaurantPage />} />
+          <Route path="/category/restaurant" element={<RestaurantPage />} />
           <Route path="/category/:slug" element={<CategoryPage />} />
           <Route path="/search" element={<CategoryPage />} />
           <Route path="/product/:id" element={<ProductDetailPage />} />

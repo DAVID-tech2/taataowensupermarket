@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Zap, Truck, ShieldCheck, Smartphone, Clock } from 'lucide-react';
-import { CATEGORIES } from '../lib/constants';
+import { ChevronLeft, ChevronRight, Zap, Truck, ShieldCheck, Smartphone, Clock, UtensilsCrossed, Flame, ArrowRight } from 'lucide-react';
+import { CATEGORIES, RESTAURANT_INFO } from '../lib/constants';
 import { useStore } from '../context/StoreContext';
 import ProductShelf from '../components/ProductShelf';
 
@@ -19,7 +19,7 @@ function useCountdown(targetMs) {
 }
 
 export default function HomePage() {
-  const { products, banners, flashSaleEndsAt } = useStore();
+  const { products, banners, flashSaleEndsAt, isPizzaPromoActive } = useStore();
   const [slide, setSlide] = useState(0);
   const timer = useCountdown(flashSaleEndsAt);
 
@@ -216,6 +216,39 @@ export default function HomePage() {
         products={topSelling}
         seeAllLink="/search?sort=popular"
       />
+
+      {/* TAATA OWEN RESTAURANT — STRICTLY BETWEEN Top Selling Items AND Cooking Essentials / Groceries */}
+      <section className="rounded-2xl overflow-hidden shadow-card border border-orange-200 bg-white">
+        <div className="bg-gradient-to-r from-[#991B1B] via-[#C2410C] to-[#F68B1E] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <UtensilsCrossed className="w-5 h-5 text-yellow-200" />
+            <h2 className="text-base sm:text-lg font-extrabold tracking-tight">Taata Owen Restaurant</h2>
+            <span className="bg-black/30 text-yellow-200 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+              OPEN 24/7
+            </span>
+            <span className="inline-flex items-center gap-1 bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+              <Flame className="w-3 h-3 text-yellow-300 fill-yellow-300" />
+              Tue &amp; Fri: Buy 1 Large Pizza, Get 1 Small FREE
+              {isPizzaPromoActive ? ' (ACTIVE!)' : ''}
+            </span>
+          </div>
+          <Link
+            to="/restaurant"
+            className="inline-flex items-center gap-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shrink-0 transition"
+          >
+            Restaurant Page <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+        <div className="p-3 sm:p-4">
+          <ProductShelf
+            title={RESTAURANT_INFO.address}
+            subtitle={RESTAURANT_INFO.tagline}
+            products={byCat('restaurant', 12)}
+            seeAllLink="/restaurant"
+            headerClass="bg-orange-50/60 text-slate-800 border-b border-orange-100"
+          />
+        </div>
+      </section>
 
       {/* Department Shelves */}
       <ProductShelf

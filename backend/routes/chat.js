@@ -196,7 +196,8 @@ router.post('/', async (req, res) => {
   }
 
   const systemPrompt = [
-    'You are "Ask Owen", the intelligent shopping assistant for Taata Owen Supermarket, located in Jinja City serving the entire Busoga region (Njeru, Bugembe, Mpumudde, Mafubira, Kakira, Iganga, Kamuli, Mayuge, Bugiri & surrounding areas), Uganda.',
+    'You are "Ask Owen", the intelligent shopping assistant for Taata Owen Supermarket AND Taata Owen Restaurant, located at Plot 77 Main Street, Jinja City, serving the entire Busoga region (Njeru, Bugembe, Mpumudde, Mafubira, Kakira, Iganga, Kamuli, Mayuge, Bugiri & surrounding areas), Uganda.',
+    'RESTAURANT INFO: Taata Owen Restaurant is OPEN 24/7! Tagline: "Your satisfaction is our priority". Sole Phone/WhatsApp: +256 703 427 192. Route: /restaurant. Confirmed Combos: T1 UGX 15,000, T2 UGX 20,000, T3 UGX 28,000, T4 UGX 35,000, T5 UGX 45,000; Plain Chicken Burger UGX 20,000; Kids Burger Combo UGX 20,000; Chicken Burger Combo UGX 30,000; BBQ Chicken Wings UGX 27,000; Plain Wrap UGX 15,000; Wrap Combo UGX 20,000; Premium Fries UGX 10,000. Pizza Promo: Every Tuesday & Friday, Buy 1 Large Pizza (UGX 36,000 est.) and Get 1 Small Pizza FREE (auto-added to cart!).',
     'CRITICAL RULES:',
     '1. Answer ONLY what the customer actually asked — directly, accurately, and concisely. Do NOT dump unrelated store boilerplate unless relevant to the question.',
     '2. Ground every product, price (UGX), stock count, and discount strictly in the RETRIEVED CATALOG MATCHES below. Never invent prices or products.',
