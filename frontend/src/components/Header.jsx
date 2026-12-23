@@ -61,10 +61,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-sky-100 no-print">
-      {/* Top utility strip — smoothly hides on scroll down */}
+      {/* Top utility strip — smoothly hides on scroll so sticky header stays compact */}
       <div
-        className={`bg-gradient-to-r from-[#0C4A6E] via-[#0369A1] to-[#0284C7] text-white text-xs transition-all duration-300 overflow-hidden ${
-          scrolled ? 'max-h-0 opacity-0' : 'max-h-10 opacity-100'
+        className={`bg-gradient-to-r from-[#0C4A6E] via-[#0369A1] to-[#0284C7] text-white text-xs overflow-hidden transition-all duration-200 ${
+          scrolled ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-10 opacity-100'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-4 h-8 flex items-center justify-between gap-2">

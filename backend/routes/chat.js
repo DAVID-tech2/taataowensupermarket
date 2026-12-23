@@ -4,82 +4,82 @@ const router = express.Router();
 
 const STOP_WORDS = new Set([
   'the', 'and', 'for', 'you', 'have', 'any', 'how', 'much', 'under', 'below',
-  'above', 'show', 'want', 'need', 'can', 'find', 'buy', 'price', 'prices',
-  'cost', 'with', 'from', 'what', 'which', 'best', 'good', 'some', 'give',
-  'tell', 'please', 'about', 'that', 'this', 'your', 'store', 'shop', 'sell',
-  'does', 'available', 'stock', 'ugx', 'ush', 'shillings', 'cheapest', 'cheap',
-  'most', 'expensive', 'discount', 'offer', 'sale', 'deals',
+  'above', 'over', 'show', 'want', 'need', 'can', 'find', 'buy', 'price',
+  'what', 'which', 'with', 'from', 'that', 'this', 'your', 'about', 'tell',
+  'please', 'ugx', 'ush', 'shillings', 'cost', 'costs', 'sell', 'got', 'are',
+  'there', 'cheapest', 'cheap', 'best', 'good', 'some', 'give', 'list',
 ]);
 
-function extractPriceFilter(message) {
-  const between = message.match(/between\s*(?:ugx|ush)?\s*([\d,]+)\s*(?:and|to|-)\s*(?:ugx|ush)?\s*([\d,]+)/i);
-  if (between) {
-    return { minPrice: Number(between[1].replace(/,/g, '')), maxPrice: Number(between[2].replace(/,/g, '')) };
-  }
-  const under = message.match(/(?:under|below|less than|max|budget)\s*(?:ugx|ush)?\s*([\d,]+)/i);
-  if (under) return { minPrice: null, maxPrice: Number(under[1].replace(/,/g, '')) };
-  const over = message.match(/(?:above|over|more than|min)\s*(?:ugx|ush)?\s*([\d,]+)/i);
-  if (over) return { minPrice: Number(over[1].replace(/,/g, '')), maxPrice: null };
-  return { minPrice: null, maxPrice: null };
-}
-
 function searchCatalogSmart(message, products = []) {
-  const lower = String(message).toLowerCase();
-  const { minPrice, maxPrice } = extractPriceFilter(lower);
-  const wantsCheapest = /\b(cheapest|lowest|affordable|budget|least)\b/.test(lower);
-  const wantsExpensive = /\b(expensive|premium|highest|luxury)\b/.test(lower);
-  const wantsDeals = /\b(flash|discount|deal|promo|offer|sale|off)\b/.test(lower);
+  const lower = String(message || '').toLowerCase();
+  const maxMatch = lower.match(/(?:under|below|less than|max|budget)\s*(?:ugx|ush)?\s*([\d,]+)/i);
+  const minMatch = lower.match(/(?:above|over|more than|min)\s*(?:ugx|ush)?\s*([\d,]+)/i);
+  const maxPrice = maxMatch ? Number(maxMatch[1].replace(/,/g, '')) : null;
+  const minPrice = minMatch ? Number(minMatch[1].replace(/,/g, '')) : null;
+  const wantsCheapest = /\b(cheap|cheapest|lowest|affordable|budget)\b/.test(lower);
+  const wantsDeals = /\b(deal|deals|discount|sale|flash|offer|promo)\b/.test(lower);
 
   const tokens = lower
     .replace(/[^a-z0-9\s]/g, ' ')
     .split(/\s+/)
-    .filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
+    .filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
 
-  let candidates = [...products];
-  if (minPrice !== null) candidates = candidates.filter((p) => p.price >= minPrice);
-  if (maxPrice !== null) candidates = candidates.filter((p) => p.price <= maxPrice);
-  if (wantsDeals) candidates = candidates.filter((p) => (p.discountPercent || 0) >= 15);
+  let list = [...products];
+  if (maxPrice) list = list.filter((p) => p.price <= maxPrice);
+  if (minPrice) list = list.filter((p) => p.price >= minPrice);
+  if (wantsDeals) list = list.filter((p) => (p.discountPercent || 0) >= 15 || p.isFlashSale);
 
+  let scored = [];
   if (tokens.length > 0) {
-    const scored = candidates
+    scored = list
       .map((p) => {
-        const nameL = p.name.toLowerCase();
-        const brandL = p.brand.toLowerCase();
-        const catL = `${p.categoryName} ${p.subcategory}`.toLowerCase();
+        const nameL = (p.name || '').toLowerCase();
+        const brandL = (p.brand || '').toLowerCase();
+        const catL = `${p.categoryName || ''} ${p.subcategory || ''}`.toLowerCase();
         let score = 0;
         for (const t of tokens) {
-          if (nameL.includes(t)) score += 4;
-          else if (brandL.includes(t)) score += 3;
+          if (nameL.includes(t)) score += 5;
+          else if (brandL.includes(t)) score += 4;
           else if (catL.includes(t)) score += 2;
         }
         return { p, score };
       })
       .filter((x) => x.score > 0);
 
-    if (wantsCheapest) scored.sort((a, b) => a.p.price - b.p.price || b.score - a.score);
-    else if (wantsExpensive) scored.sort((a, b) => b.p.price - a.p.price || b.score - a.score);
-    else scored.sort((a, b) => b.score - a.score || a.p.price - b.p.price);
-
-    return scored.slice(0, 6).map((x) => x.p);
+    scored.sort((a, b) =>
+      wantsCheapest ? a.p.price - b.p.price : b.score - a.score || a.p.price - b.p.price
+    );
+  } else if (wantsDeals || maxPrice || minPrice) {
+    scored = list
+      .sort((a, b) =>
+        wantsDeals
+          ? (b.discountPercent || 0) - (a.discountPercent || 0)
+          : wantsCheapest
+          ? a.price - b.price
+          : (b.reviewCount || 0) - (a.reviewCount || 0)
+      )
+      .map((p) => ({ p, score: 1 }));
   }
 
-  if (wantsDeals || wantsCheapest || wantsExpensive || minPrice !== null || maxPrice !== null) {
-    if (wantsCheapest) candidates.sort((a, b) => a.price - b.price);
-    else if (wantsExpensive) candidates.sort((a, b) => b.price - a.price);
-    else if (wantsDeals) candidates.sort((a, b) => (b.discountPercent || 0) - (a.discountPercent || 0));
-    return candidates.slice(0, 6);
-  }
-
-  return [];
+  return scored.slice(0, 5).map(({ p }) => ({
+    id: p.id,
+    name: p.name,
+    brand: p.brand,
+    price: p.price,
+    oldPrice: p.oldPrice,
+    discountPercent: p.discountPercent,
+    stock: p.stock,
+    image: p.localImage || p.imageUrl,
+    categoryName: p.categoryName,
+  }));
 }
 
 async function askGemini(systemPrompt, history, userMessage) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
   const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
-
   const contents = [];
-  for (const h of history.slice(-6)) {
+  for (const h of (history || []).slice(-6)) {
     contents.push({
       role: h.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: String(h.text || '').slice(0, 600) }],
@@ -93,107 +93,132 @@ async function askGemini(systemPrompt, history, userMessage) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
+        system_instruction: { parts: [{ text: systemPrompt }] },
         contents,
-        generationConfig: { temperature: 0.3, maxOutputTokens: 380 },
+        generationConfig: { temperature: 0.35, maxOutputTokens: 380 },
       }),
     }
   );
   if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
   const data = await res.json();
-  return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
+  return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
 }
 
 async function askGroq(systemPrompt, history, userMessage) {
   const key = process.env.GROQ_API_KEY;
   if (!key) return null;
   const model = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
-
-  const messages = [
-    { role: 'system', content: systemPrompt },
-    ...history.slice(-6).map((h) => ({
+  const messages = [{ role: 'system', content: systemPrompt }];
+  for (const h of (history || []).slice(-6)) {
+    messages.push({
       role: h.role === 'assistant' ? 'assistant' : 'user',
       content: String(h.text || '').slice(0, 600),
-    })),
-    { role: 'user', content: userMessage },
-  ];
+    });
+  }
+  messages.push({ role: 'user', content: userMessage });
 
   const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: 380 }),
+    headers: {
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      temperature: 0.35,
+      max_tokens: 380,
+    }),
   });
   if (!res.ok) throw new Error(`Groq HTTP ${res.status}`);
   const data = await res.json();
-  return data?.choices?.[0]?.message?.content?.trim() || null;
+  return data?.choices?.[0]?.message?.content || null;
+}
+
+function buildSmartFallback({ trimmed, matchedProducts, orderInfo, orderRefMatch, cartContext, whatsapp }) {
+  const lower = trimmed.toLowerCase();
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening|yello|yo)\b/.test(lower)) {
+    return 'Hello! Welcome to **Taata Owen Supermarket**. What can I help you find today — a specific product price, today\'s flash deals, payment steps, or an order check?';
+  }
+  if (/\b(thank|thanks|asante|webale)\b/.test(lower)) {
+    return 'You\'re very welcome! Let me know if you need anything else or tap the green WhatsApp button to reach our team directly.';
+  }
+  if (orderRefMatch) {
+    return orderInfo
+      ? `Order **${orderInfo.orderRef || orderInfo.orderId}** is currently **${orderInfo.paymentStatus || orderInfo.status}** (Total: UGX ${(orderInfo.totalAmount || orderInfo.amountPayable || 0).toLocaleString()}). Need help confirming delivery? Tap WhatsApp below.`
+      : `I couldn't find **${orderRefMatch[1].toUpperCase()}** right now. Double-check the reference ID or tap WhatsApp (+${whatsapp}) so our staff can look it up immediately.`;
+  }
+  if (/\bcart|basket|subtotal\b/.test(lower) && cartContext) {
+    return cartContext.count > 0
+      ? `You currently have **${cartContext.count} item(s)** in your cart totaling **UGX ${Number(cartContext.subtotal || 0).toLocaleString()}** (products only — delivery fee is agreed after ordering). Ready to check out?`
+      : 'Your cart is currently empty. Tell me what you\'d like to buy (for example, *"cooking oil"* or *"milk"*) and I\'ll pull it up!';
+  }
+  if (/\b(airtel.*fee|airtel.*charge|airtel.*tariff|is airtel free)\b/.test(lower)) {
+    return '**Airtel Money Pay is FREE of network fees** (0% fee). Dial `*185*9*<merchantCode>*<amount>#` and enter your order reference when prompted.';
+  }
+  if (/\b(mtn.*fee|mtn.*charge|mtn.*tariff)\b/.test(lower)) {
+    return 'For **MTN MoMoPay**, standard MTN sending tariffs apply. Dial `*165*3#` and enter our merchant code with the exact UGX order total.';
+  }
+  if (/\b(deliver|fee|boda|shipping|pickup|where are you|location|address|open|hours|close)\b/.test(lower)) {
+    return 'We deliver across **Kampala & Mukono**. At checkout you pay **ONLY for products** — delivery fee is agreed with support via call/WhatsApp after order placement. **In-store pickup is FREE**! Open daily **7:30 AM – 10:00 PM**.';
+  }
+  if (/\b(pay|momo|mtn|airtel|merchant|code|cash)\b/.test(lower)) {
+    return `You can pay via:\n• **MTN MoMoPay:** Dial \`*165*3#\` • Code: \`${process.env.MTN_MERCHANT_CODE || '123456'}\` *(standard MTN tariffs apply)*\n• **Airtel Money Pay:** Dial \`*185*9#\` • Code: \`${process.env.AIRTEL_MERCHANT_CODE || '6543210'}\` *(free of network fees)*\n• **WhatsApp Order** (+${whatsapp})`;
+  }
+  if (matchedProducts.length > 0) {
+    const summary = matchedProducts
+      .slice(0, 3)
+      .map((p) => `• ${p.name} — UGX ${p.price.toLocaleString()}${p.discountPercent ? ` (-${p.discountPercent}%)` : ''}`)
+      .join('\n');
+    return `Based on your question, here are the best matches in stock right now:\n${summary}\n\nTap any product card below to view details or add it to your cart!`;
+  }
+  return `I didn't find an exact match for "${trimmed}" in our current catalog. Try a shorter keyword (like *"sugar"*, *"oil"*, *"rice"*, *"milk"*, *"kettle"*, *"soap"*), or tap WhatsApp (+${whatsapp}) to ask our store manager directly!`;
 }
 
 router.post('/', async (req, res) => {
-  const { message = '', history = [] } = req.body || {};
+  const { message = '', history = [], cartContext = null } = req.body || {};
   const trimmed = String(message).trim();
   if (!trimmed) return res.status(400).json({ error: 'message is required' });
 
-  const catalog = req.app.locals.products || [];
-  // Include previous user message context if the current message is a short follow-up
-  const lastUserMsg = [...history].reverse().find((h) => h.role === 'user')?.text || '';
-  const searchQuery = trimmed.split(/\s+/).length <= 3 && lastUserMsg ? `${lastUserMsg} ${trimmed}` : trimmed;
-  const matchedFull = searchCatalogSmart(searchQuery, catalog);
-
-  const matchedProducts = matchedFull.slice(0, 4).map((p) => ({
-    id: p.id,
-    name: p.name,
-    price: p.price,
-    oldPrice: p.oldPrice,
-    discountPercent: p.discountPercent,
-    stock: p.stock,
-    image: p.localImage || p.imageUrl,
-    categoryName: p.categoryName,
-  }));
-
+  const whatsapp = process.env.WHATSAPP_SUPPORT_NUMBER || process.env.STORE_WHATSAPP || '256703427192';
+  const matchedProducts = searchCatalogSmart(trimmed, req.app.locals.products);
   const orderRefMatch = trimmed.match(/\b((?:TOS|ORD)-\d{3,8})\b/i);
   let orderInfo = null;
-  if (orderRefMatch && req.app.locals.db) {
-    try {
-      const snap = await req.app.locals.db.collection('orders').doc(orderRefMatch[1].toUpperCase()).get();
-      if (snap.exists) orderInfo = snap.data();
-    } catch {}
+  if (orderRefMatch) {
+    const id = orderRefMatch[1].toUpperCase();
+    orderInfo = req.app.locals.orders?.get(id) || null;
+    if (!orderInfo && req.app.locals.db) {
+      try {
+        const snap = await req.app.locals.db.collection('orders').doc(id).get();
+        if (snap.exists) orderInfo = snap.data();
+      } catch {}
+    }
   }
 
-  const whatsappNum = process.env.WHATSAPP_SUPPORT_NUMBER || process.env.STORE_WHATSAPP || '256703427192';
-  const mtnCode = process.env.MTN_MERCHANT_CODE || '123456';
-  const airtelCode = process.env.AIRTEL_MERCHANT_CODE || '6543210';
-
   const systemPrompt = [
-    'You are "Ask Owen", the intelligent, warm, strictly grounded shopping assistant for Taata Owen Supermarket in Kampala / Mukono, Uganda.',
-    'RULES:',
-    '- Answer DIRECTLY and specifically to what the customer just asked. Never give generic canned blurbs.',
-    '- NEVER invent products, prices, or stock levels. Only cite products provided in the RETRIEVED CATALOG CONTEXT below.',
-    '- If no matching product exists in the context, say clearly that you did not find an exact match in current stock and suggest a closely related search or WhatsApp support.',
-    '- Keep replies concise (2-5 crisp sentences), friendly, and quote prices in UGX (e.g. UGX 12,500).',
-    '- PAYMENT FACTS: Airtel Money Pay is FREE of network fees (0% charge, dial *185*9*CODE*AMOUNT# with shortRef). MTN MoMoPay applies standard MTN sending tariffs (dial *165*3#).',
-    `- Merchant codes: MTN MoMoPay = ${mtnCode}, Airtel Money Pay = ${airtelCode}.`,
-    '- DELIVERY RULE: At checkout, customers pay ONLY for the products. Delivery fees are agreed with support via call/WhatsApp after order confirmation. In-store pickup is FREE.',
-    `- Store Contact: Phone/WhatsApp +${whatsappNum}, open daily 7:30 AM – 10:00 PM.`,
-    `TOTAL STORE CATALOG: ${catalog.length} products across Groceries, Beverages, Fresh & Bakery, Electronics, Appliances, Home & Office, Health & Beauty, Fashion, Baby Products, Household & Cleaning, and Official Brands / Wholesale.`,
-    matchedFull.length > 0
-      ? `RETRIEVED CATALOG CONTEXT (exact live matches):\n${matchedFull
-          .map(
-            (p) =>
-              `- ${p.name} | Brand: ${p.brand} | Category: ${p.categoryName} | Price: UGX ${p.price.toLocaleString()}${
-                p.discountPercent > 0 ? ` (${p.discountPercent}% OFF from UGX ${p.oldPrice?.toLocaleString()})` : ''
-              } | In stock: ${p.stock}`
-          )
+    'You are "Ask Owen", the intelligent shopping assistant for Taata Owen Supermarket (Kampala / Mukono, Uganda).',
+    'CRITICAL RULES:',
+    '1. Answer ONLY what the customer actually asked — directly, accurately, and concisely. Do NOT dump unrelated store boilerplate unless relevant to the question.',
+    '2. Ground every product, price (UGX), stock count, and discount strictly in the RETRIEVED CATALOG MATCHES below. Never invent prices or products.',
+    '3. Payment accuracy: Airtel Money Pay is FREE of network fees. For MTN MoMoPay, standard MTN sending tariffs apply. Never confuse the two!',
+    '4. Delivery accuracy: Customers pay ONLY for products at checkout. Delivery fee is agreed with support via call/WhatsApp after order confirmation. In-store pickup is FREE.',
+    `5. Store contact: Phone/WhatsApp +${whatsapp}. Open daily 7:30 AM – 10:00 PM.`,
+    `   MTN MoMoPay Code: ${process.env.MTN_MERCHANT_CODE || '123456'} (*165*3#) | Airtel Money Pay Code: ${process.env.AIRTEL_MERCHANT_CODE || '6543210'} (*185*9#).`,
+    cartContext ? `CUSTOMER CART: ${cartContext.count} item(s), subtotal UGX ${Number(cartContext.subtotal || 0).toLocaleString()}.` : '',
+    matchedProducts.length
+      ? `RETRIEVED CATALOG MATCHES:\n${matchedProducts
+          .map((p) => `- ${p.name} | Brand: ${p.brand} | Price: UGX ${p.price.toLocaleString()} | Discount: ${p.discountPercent || 0}% | Stock: ${p.stock}`)
           .join('\n')}`
-      : 'RETRIEVED CATALOG CONTEXT: No exact product match found for this query.',
+      : 'RETRIEVED CATALOG MATCHES: None matched this exact query.',
     orderInfo
-      ? `LIVE ORDER LOOKUP (${orderInfo.orderId}): paymentStatus=${orderInfo.paymentStatus}, fulfillmentStatus=${orderInfo.fulfillmentStatus}, totalAmount=UGX ${orderInfo.totalAmount?.toLocaleString()}, network=${orderInfo.network}.`
+      ? `ORDER LOOKUP (${orderInfo.orderRef || orderInfo.orderId}): status=${orderInfo.paymentStatus || orderInfo.status}, total=UGX ${(orderInfo.totalAmount || orderInfo.amountPayable || 0).toLocaleString()}.`
       : '',
   ]
     .filter(Boolean)
     .join('\n');
 
   let reply = null;
-  let provider = 'rag-fallback';
+  let provider = 'smart-rag-kb';
 
   try {
     reply = await askGemini(systemPrompt, history, trimmed);
@@ -211,35 +236,16 @@ router.post('/', async (req, res) => {
     }
   }
 
-  // Smart question-specific grounded fallback when LLM keys aren't configured yet
   if (!reply) {
-    const lower = trimmed.toLowerCase();
-    if (orderRefMatch) {
-      reply = orderInfo
-        ? `Order ${orderInfo.orderId} is currently **${orderInfo.paymentStatus}** (Fulfillment: ${orderInfo.fulfillmentStatus}). Products total: UGX ${orderInfo.totalAmount?.toLocaleString()}.`
-        : `I couldn't find ${orderRefMatch[1].toUpperCase()} in live records yet. Tap WhatsApp below so our team at +${whatsappNum} can check it immediately.`;
-    } else if (/airtel/.test(lower) && /fee|tariff|charge|cost|free|pay|how/.test(lower)) {
-      reply = `Airtel Money Pay is **100% free of network fees (0% charge)**. Dial *185*9*${airtelCode}*AMOUNT# and enter the 5-digit reference shown at checkout.`;
-    } else if (/mtn|momo/.test(lower) && /fee|tariff|charge|cost|pay|how/.test(lower)) {
-      reply = `For MTN MoMoPay, standard MTN sending tariffs apply. Dial *165*3#, select Pay with MoMoPay, enter code ${mtnCode}, the exact UGX amount, and your PIN.`;
-    } else if (/deliver|fee|boda|pickup|shipping/.test(lower)) {
-      reply = `At checkout you pay ONLY for the products. Delivery fees are agreed with our support team (+${whatsappNum}) after your order is placed based on your zone. In-store pickup is FREE!`;
-    } else if (/hour|open|close|time|where|location|address/.test(lower)) {
-      reply = `Taata Owen Supermarket serves Kampala & Mukono and is open daily from 7:30 AM to 10:00 PM. Call or WhatsApp +${whatsappNum} anytime!`;
-    } else if (matchedProducts.length > 0) {
-      const top = matchedProducts[0];
-      reply = `I found ${matchedFull.length} matching option(s). Top match: ${top.name} at UGX ${top.price.toLocaleString()} (${top.stock} in stock). Tap any card below to view details or add to cart!`;
-    } else {
-      reply = `I couldn't find an exact match for "${trimmed}" in our current shelf. Try another keyword (e.g. "rice", "cooking oil", "kettle", "milk under 10000"), or tap WhatsApp to ask our team at +${whatsappNum}!`;
-    }
+    reply = buildSmartFallback({ trimmed, matchedProducts, orderInfo, orderRefMatch, cartContext, whatsapp });
   }
 
   return res.json({
     ok: true,
     provider,
     reply,
-    products: matchedProducts,
-    whatsappUrl: `https://wa.me/${whatsappNum}?text=${encodeURIComponent(`Hello Taata Owen Supermarket! ${trimmed}`)}`,
+    products: matchedProducts.slice(0, 4),
+    whatsappUrl: `https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hello Taata Owen Supermarket! ${trimmed}`)}`,
   });
 });
 

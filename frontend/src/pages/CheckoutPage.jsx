@@ -353,7 +353,7 @@ export default function CheckoutPage() {
               </div>
               <p className="mt-2 text-[11px] text-slate-500">
                 {network === 'AIRTEL'
-                  ? 'Airtel Money Pay is 100% free of network fees (0% charge).'
+                  ? 'Airtel Money Pay is free of network fees.'
                   : 'Standard MTN MoMo sending tariffs apply.'}
               </p>
             </div>
@@ -418,7 +418,7 @@ export default function CheckoutPage() {
             <div className="text-3xl font-extrabold text-slate-900 mt-1">{formatUGX(session.totalAmount)}</div>
             <div className="text-[11px] text-slate-500 mt-1">
               {session.network === 'AIRTEL'
-                ? 'Airtel Money Pay is 100% free of network fees (0% charge).'
+                ? 'Airtel Money Pay is free of network fees.'
                 : 'Standard MTN MoMo sending tariffs apply.'}
             </div>
           </div>
