@@ -17,15 +17,15 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "1 Meal",
     "variants": [
       "1 Meal"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-combo_n4aza33Yo.jpg",
-    "localImage": "/restaurant/combo.jpg",
-    "imagekitFileId": "6b2bf242ead997d09ac876f5",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-t1_AgzlD6emC.jpg",
+    "localImage": "/restaurant/rest-t1.jpg",
+    "imagekitFileId": "6b2bf624ead997d09adab336",
     "description": "1 piece crispy fried chicken, golden chips, signature sauce, and chilled 330ml soda.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -36,8 +36,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Chicken Karaage",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-t2",
@@ -57,15 +59,15 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "1 Meal",
     "variants": [
       "1 Meal"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-combo_n4aza33Yo.jpg",
-    "localImage": "/restaurant/combo.jpg",
-    "imagekitFileId": "6b2bf242ead997d09ac876f5",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-t2_XyDZNSS37.jpg",
+    "localImage": "/restaurant/rest-t2.jpg",
+    "imagekitFileId": "6b2bf626ead997d09adaba43",
     "description": "2 pieces crispy fried chicken, golden chips, signature sauce, and chilled 330ml soda.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -76,8 +78,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Chicken Basquaise",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-t3",
@@ -97,15 +101,15 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "1 Meal",
     "variants": [
       "1 Meal"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-combo_n4aza33Yo.jpg",
-    "localImage": "/restaurant/combo.jpg",
-    "imagekitFileId": "6b2bf242ead997d09ac876f5",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-t3_iBy9uSj1S.jpg",
+    "localImage": "/restaurant/rest-t3.jpg",
+    "imagekitFileId": "6b2bf629ead997d09adac357",
     "description": "3 pieces crispy fried chicken, golden chips, signature sauce, and chilled 330ml soda.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -116,8 +120,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Chicken Handi",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-t4",
@@ -143,9 +149,9 @@
     "variants": [
       "Family Pack"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-combo_n4aza33Yo.jpg",
-    "localImage": "/restaurant/combo.jpg",
-    "imagekitFileId": "6b2bf242ead997d09ac876f5",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-t4_vDu10av30.jpg",
+    "localImage": "/restaurant/rest-t4.jpg",
+    "imagekitFileId": "6b2bf62bead997d09adac9af",
     "description": "4 pieces crispy fried chicken, golden chips, sauce, and chilled 330ml soda.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -156,8 +162,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Brown Stew Chicken",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-t5",
@@ -183,9 +191,9 @@
     "variants": [
       "Sharing Pack"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-combo_n4aza33Yo.jpg",
-    "localImage": "/restaurant/combo.jpg",
-    "imagekitFileId": "6b2bf242ead997d09ac876f5",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-t5_QNP3p6Fua.jpg",
+    "localImage": "/restaurant/rest-t5.jpg",
+    "imagekitFileId": "6b2bf62dead997d09adadc2d",
     "description": "5 pieces crispy fried chicken, golden chips, sauce, and chilled 330ml soda.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -196,8 +204,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Chicken Mandi",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-plain-burger",
@@ -217,15 +227,15 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "Single",
     "variants": [
       "Single"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-burger_UdlpgR-ex.jpg",
-    "localImage": "/restaurant/burger.jpg",
-    "imagekitFileId": "6b2bf209ead997d09ac7452c",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-plain-burger_7CO-CShs-.jpg",
+    "localImage": "/restaurant/rest-plain-burger.jpg",
+    "imagekitFileId": "6b2bf630ead997d09adae42a",
     "description": "Juicy crispy chicken fillet with lettuce, tomato, and house mayo in a toasted bun.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -236,8 +246,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "wikimedia-commons-real-photo"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:kofta burgers",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-kids-burger-combo",
@@ -263,9 +275,9 @@
     "variants": [
       "Kids Meal"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-burger_UdlpgR-ex.jpg",
-    "localImage": "/restaurant/burger.jpg",
-    "imagekitFileId": "6b2bf209ead997d09ac7452c",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-kids-burger-combo_UJMHN_xLg.jpg",
+    "localImage": "/restaurant/rest-kids-burger-combo.jpg",
+    "imagekitFileId": "6b2bf632ead997d09adaec19",
     "description": "Kid-sized crispy chicken burger paired with golden fries and a chilled drink.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -276,8 +288,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "wikimedia-commons-real-photo"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Aussie Burgers",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-chicken-burger-combo",
@@ -297,15 +311,15 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "Combo",
     "variants": [
       "Combo"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-burger_UdlpgR-ex.jpg",
-    "localImage": "/restaurant/burger.jpg",
-    "imagekitFileId": "6b2bf209ead997d09ac7452c",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-chicken-burger-combo_-VAY2542b.jpg",
+    "localImage": "/restaurant/rest-chicken-burger-combo.jpg",
+    "imagekitFileId": "6b2bf634ead997d09adaf2b0",
     "description": "Signature chicken burger with melted cheese, golden fries, sauce, and chilled soda.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -316,8 +330,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "wikimedia-commons-real-photo"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Lamb Tzatziki Burgers",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-bbq-wings",
@@ -337,15 +353,15 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "Plate",
     "variants": [
       "Regular Plate"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-wings_rUthpAACH.jpg",
-    "localImage": "/restaurant/wings.jpg",
-    "imagekitFileId": "6b2bf20fead997d09ac76ec7",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-bbq-wings_1G1n-5017.jpg",
+    "localImage": "/restaurant/rest-bbq-wings.jpg",
+    "imagekitFileId": "6b2bf636ead997d09adaf96e",
     "description": "Tender glossy BBQ-glazed chicken wings served with creamy dipping sauce.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -356,8 +372,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "wikimedia-commons-real-photo"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Extra crispy chicken wings",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-plain-wrap",
@@ -383,9 +401,9 @@
     "variants": [
       "Single"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-wrap_mN9UAgejw.jpg",
-    "localImage": "/restaurant/wrap.jpg",
-    "imagekitFileId": "6b2bf244ead997d09ac87f5a",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-plain-wrap_U-e_AlvEj.jpg",
+    "localImage": "/restaurant/rest-plain-wrap.jpg",
+    "imagekitFileId": "6b2bf638ead997d09adaff6c",
     "description": "Toasted tortilla wrapped with crispy chicken, fresh veggies, and herb sauce.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -396,8 +414,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Shawarma",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-wrap-combo",
@@ -417,15 +437,15 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "Combo",
     "variants": [
       "Combo"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-wrap_mN9UAgejw.jpg",
-    "localImage": "/restaurant/wrap.jpg",
-    "imagekitFileId": "6b2bf244ead997d09ac87f5a",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-wrap-combo_bysXaoxrw-.jpg",
+    "localImage": "/restaurant/rest-wrap-combo.jpg",
+    "imagekitFileId": "6b2bf63bead997d09adb05ff",
     "description": "Grilled crispy chicken wrap served with golden chips and dipping sauce.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -436,8 +456,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Chickpea Fajitas",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-premium-fries",
@@ -463,9 +485,9 @@
     "variants": [
       "Large Box"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-combo_n4aza33Yo.jpg",
-    "localImage": "/restaurant/combo.jpg",
-    "imagekitFileId": "6b2bf242ead997d09ac876f5",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-premium-fries_IZDHSW_6W.jpg",
+    "localImage": "/restaurant/rest-premium-fries.jpg",
+    "imagekitFileId": "6b2bf63dead997d09adb185d",
     "description": "Crispy golden seasoned potato fries freshly cooked to order.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -476,8 +498,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Baked Yuca Fries",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-pizza-medium",
@@ -497,7 +521,7 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "Medium",
     "variants": [
@@ -506,9 +530,9 @@
       "Margherita",
       "Vegetable"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-pizza_ilU3AwCQs.jpg",
-    "localImage": "/restaurant/pizza.jpg",
-    "imagekitFileId": "6b2bf247ead997d09ac88790",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-pizza-medium_U0Fh9NJyW.jpg",
+    "localImage": "/restaurant/rest-pizza-medium.jpg",
+    "imagekitFileId": "6b2bf640ead997d09adb25f3",
     "description": "Freshly baked medium pizza with bubbling mozzarella and your choice of topping.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -519,8 +543,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Cassava pizza",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-pizza-large",
@@ -540,7 +566,7 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "Large",
     "variants": [
@@ -549,9 +575,9 @@
       "Margherita",
       "Vegetable"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-pizza_ilU3AwCQs.jpg",
-    "localImage": "/restaurant/pizza.jpg",
-    "imagekitFileId": "6b2bf247ead997d09ac88790",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-pizza-large_zKSfK6-fs.jpg",
+    "localImage": "/restaurant/rest-pizza-large.jpg",
+    "imagekitFileId": "6b2bf643ead997d09adb332c",
     "description": "Freshly baked large pizza. On Tuesdays & Fridays: Buy 1 Large Pizza, Get 1 Small Pizza FREE!",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -562,8 +588,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Matambre a la Pizza",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-cake-slice",
@@ -591,9 +619,9 @@
       "Chocolate",
       "Vanilla"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-cake_k6g9K6np-.jpg",
-    "localImage": "/restaurant/cake.jpg",
-    "imagekitFileId": "6b2bf249ead997d09ac8a16a",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-cake-slice_4wdWvnhUN.jpg",
+    "localImage": "/restaurant/rest-cake-slice.jpg",
+    "imagekitFileId": "6b2bf645ead997d09adb3e16",
     "description": "Rich, moist bakery cake slice freshly cut every day.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -604,8 +632,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Pancakes",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-milkshake",
@@ -633,9 +663,9 @@
       "Strawberry",
       "Chocolate"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-drinks_qYtiZ6kI2.jpg",
-    "localImage": "/restaurant/drinks.jpg",
-    "imagekitFileId": "6b2bf24fead997d09ac8cd53",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-milkshake_jVAZ4Ns2C.jpg",
+    "localImage": "/restaurant/rest-milkshake.jpg",
+    "imagekitFileId": "6b2bf647ead997d09adb49cd",
     "description": "Thick, creamy blended milkshake served ice cold.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -646,8 +676,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Fruit Shake",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-fresh-juice",
@@ -675,9 +707,9 @@
       "Mango",
       "Pineapple"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-drinks_qYtiZ6kI2.jpg",
-    "localImage": "/restaurant/drinks.jpg",
-    "imagekitFileId": "6b2bf24fead997d09ac8cd53",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-fresh-juice_h-MqqHwYa.jpg",
+    "localImage": "/restaurant/rest-fresh-juice.jpg",
+    "imagekitFileId": "6b2bf64aead997d09adb56be",
     "description": "100% freshly blended natural Ugandan fruit juice.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -688,8 +720,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Aloha Fruit punch",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-coffee",
@@ -717,9 +751,9 @@
       "Cappuccino",
       "Cafe Latte"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-cake_k6g9K6np-.jpg",
-    "localImage": "/restaurant/cake.jpg",
-    "imagekitFileId": "6b2bf249ead997d09ac8a16a",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-coffee_gM_auLRdA.jpg",
+    "localImage": "/restaurant/rest-coffee.jpg",
+    "imagekitFileId": "6b2bf64cead997d09adb6512",
     "description": "Freshly brewed aromatic Ugandan coffee served hot 24/7.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -730,8 +764,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Iced Coffee",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-sumbusa",
@@ -758,9 +794,9 @@
       "Beef",
       "Vegetable"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-pilau_Hohwl72yy.jpg",
-    "localImage": "/restaurant/pilau.jpg",
-    "imagekitFileId": "6b2bf24cead997d09ac8c3cb",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-sumbusa_rJEe7pCys.jpg",
+    "localImage": "/restaurant/rest-sumbusa.jpg",
+    "imagekitFileId": "6b2bf64eead997d09adb75ce",
     "description": "Crispy golden deep-fried samosas (2 pieces per order).",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -771,8 +807,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Fish pie",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-chapati",
@@ -799,9 +837,9 @@
       "1 pc",
       "Pack of 3"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-pilau_Hohwl72yy.jpg",
-    "localImage": "/restaurant/pilau.jpg",
-    "imagekitFileId": "6b2bf24cead997d09ac8c3cb",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-chapati_vLLbQZlUJ.jpg",
+    "localImage": "/restaurant/rest-chapati.jpg",
+    "imagekitFileId": "6b2bf651ead997d09adb7dd3",
     "description": "Soft layered pan-fried chapati made fresh.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -812,8 +850,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Rye bread",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "rest-beef-pilau",
@@ -833,7 +873,7 @@
     "reviewCount": 48,
     "stock": 99,
     "isFlashSale": false,
-    "isTopSelling": true,
+    "isTopSelling": false,
     "isActive": true,
     "unit": "1 Plate",
     "variants": [
@@ -841,9 +881,9 @@
       "Plain Pilau",
       "Chicken Pilau"
     ],
-    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/real-rest-pilau_Hohwl72yy.jpg",
-    "localImage": "/restaurant/pilau.jpg",
-    "imagekitFileId": "6b2bf24cead997d09ac8c3cb",
+    "imageUrl": "https://ik.imagekit.io/ss0hwvgyc/taata-owen-restaurant/unique-rest-beef-pilau_R0Q0xq_d6.jpg",
+    "localImage": "/restaurant/rest-beef-pilau.jpg",
+    "imagekitFileId": "6b2bf653ead997d09adb8535",
     "description": "Fragrant East African spiced rice cooked with tender beef and whole spices.",
     "specs": {
       "Kitchen": "Taata Owen Restaurant (Open 24/7)",
@@ -854,8 +894,10 @@
     },
     "source": "taata-owen-restaurant",
     "createdAt": "2026-12-23T16:01:26.266Z",
-    "updatedAt": "2026-12-23T16:09:51.725Z",
-    "photoSource": "real-food-photography"
+    "updatedAt": "2026-12-23T16:26:10.524Z",
+    "photoSource": "real-unique:Lamb Biryani",
+    "isFeatured": false,
+    "isNewArrival": false
   },
   {
     "id": "8123eb07-431e-4b39-bd16-5554ba3e9ccb",

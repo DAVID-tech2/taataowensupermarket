@@ -25,6 +25,7 @@ export default function AdminPage() {
     products,
     upsertProduct,
     deleteProduct,
+    toggleProductFlag,
     orders,
     updateOrder,
     coupons,
@@ -541,6 +542,7 @@ export default function AdminPage() {
                   <th className="py-2">Category</th>
                   <th className="py-2">Price</th>
                   <th className="py-2">Stock</th>
+                  <th className="py-2">Homepage Sections</th>
                   <th className="py-2 text-right">Actions</th>
                 </tr>
               </thead>
@@ -559,6 +561,37 @@ export default function AdminPage() {
                     <td className="py-2 text-slate-500">{p.categoryName}</td>
                     <td className="py-2 font-bold">{formatUGX(p.price)}</td>
                     <td className="py-2">{p.stock <= 5 ? <span className="inline-flex items-center gap-1 text-red-600 font-bold"><AlertTriangle className="w-3 h-3" /> {p.stock}</span> : p.stock}</td>
+                    <td className="py-2">
+                      <div className="flex flex-wrap gap-1">
+                        <button
+                          type="button"
+                          onClick={() => toggleProductFlag(p.id, 'isFeatured')}
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${
+                            p.isFeatured ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-500 border-slate-300 hover:border-sky-500'
+                          }`}
+                        >
+                          Featured
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleProductFlag(p.id, 'isTopSelling')}
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${
+                            p.isTopSelling ? 'bg-[#F68B1E] text-white border-[#F68B1E]' : 'bg-white text-slate-500 border-slate-300 hover:border-[#F68B1E]'
+                          }`}
+                        >
+                          Top Selling
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleProductFlag(p.id, 'isNewArrival')}
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${
+                            p.isNewArrival ? 'bg-[#00875A] text-white border-[#00875A]' : 'bg-white text-slate-500 border-slate-300 hover:border-[#00875A]'
+                          }`}
+                        >
+                          New
+                        </button>
+                      </div>
+                    </td>
                     <td className="py-2 text-right space-x-2">
                       <button onClick={() => setEditing(p)} className="text-[#F68B1E] font-bold hover:underline">Edit</button>
                       <button onClick={() => deleteProduct(p.id)} className="text-red-500 hover:text-red-700"><Trash2 className="w-3.5 h-3.5 inline" /></button>

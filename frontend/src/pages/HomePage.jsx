@@ -35,8 +35,22 @@ export default function HomePage() {
   }, [products]);
 
   const topSelling = useMemo(() => {
-    const flagged = products.filter((p) => p.isTopSelling);
-    return (flagged.length >= 6 ? flagged : products).slice(0, 12);
+    // Strictly exclude restaurant items from Top Selling unless manually enabled by admin
+    const supermarketOnly = products.filter(
+      (p) => p.category !== 'restaurant' && !p.isRestaurant
+    );
+    const flagged = supermarketOnly.filter((p) => p.isTopSelling);
+    return (flagged.length >= 6 ? flagged : supermarketOnly).slice(0, 12);
+  }, [products]);
+
+  const featuredProducts = useMemo(() => {
+    const flagged = products.filter((p) => p.isFeatured);
+    return flagged.slice(0, 12);
+  }, [products]);
+
+  const newArrivals = useMemo(() => {
+    const flagged = products.filter((p) => p.isNewArrival);
+    return flagged.slice(0, 12);
   }, [products]);
 
   const byCat = (slug, limit = 12) => products.filter((p) => p.category === slug).slice(0, limit);
@@ -289,6 +303,76 @@ export default function HomePage() {
         products={byCat('household-cleaning')}
         seeAllLink="/category/household-cleaning"
         headerClass="bg-emerald-50 text-slate-900 border-b border-emerald-100"
+      />
+
+      {/* Admin-controlled Featured & New Arrivals shelves */}
+      {featuredProducts.length > 0 && (
+        <ProductShelf
+          title="Featured Products"
+          subtitle="Hand-picked by Taata Owen"
+          products={featuredProducts}
+          seeAllLink="/search?sort=popular"
+          headerClass="bg-sky-600 text-white"
+        />
+      )}
+
+      {newArrivals.length > 0 && (
+        <ProductShelf
+          title="New Arrivals"
+          subtitle="Fresh additions to our shelves"
+          products={newArrivals}
+          seeAllLink="/search?sort=newest"
+          headerClass="bg-[#00875A] text-white"
+        />
+      )}
+
+      {/* Additional Category Shelves (keeping all existing homepage sections untouched!) */}
+      <ProductShelf
+        title="Fresh & Bakery"
+        subtitle="Bread, breakfast spreads & deli"
+        products={byCat('fresh-bakery')}
+        seeAllLink="/category/fresh-bakery"
+        headerClass="bg-amber-50 text-slate-900 border-b border-amber-100"
+      />
+
+      <ProductShelf
+        title="Baby Products"
+        subtitle="Diapers, wipes, baby food & gentle care"
+        products={byCat('baby-products')}
+        seeAllLink="/category/baby-products"
+        headerClass="bg-sky-50 text-slate-900 border-b border-sky-100"
+      />
+
+      <ProductShelf
+        title="Home & Office"
+        subtitle="Cookware, kitchenware, storage & stationery"
+        products={byCat('home-office')}
+        seeAllLink="/category/home-office"
+        headerClass="bg-teal-50 text-slate-900 border-b border-teal-100"
+      />
+
+      <ProductShelf
+        title="Electronics & Lighting"
+        subtitle="Extension cables, bulbs, batteries & radios"
+        products={byCat('electronics')}
+        seeAllLink="/category/electronics"
+        headerClass="bg-slate-100 text-slate-900 border-b border-slate-200"
+      />
+
+      <ProductShelf
+        title="Fashion & Everyday Wear"
+        subtitle="Apparel, bedding & essentials"
+        products={byCat('fashion')}
+        seeAllLink="/category/fashion"
+        headerClass="bg-violet-50 text-slate-900 border-b border-violet-100"
+      />
+
+      <ProductShelf
+        title="Official Brands / Wholesale"
+        subtitle="Bulk packs & cartons for homes & businesses"
+        products={byCat('official-brands-wholesale')}
+        seeAllLink="/category/official-brands-wholesale"
+        headerClass="bg-orange-50 text-slate-900 border-b border-orange-100"
       />
     </main>
   );

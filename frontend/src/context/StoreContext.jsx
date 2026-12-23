@@ -27,9 +27,28 @@ export function StoreProvider({ children }) {
   // Catalog (editable from Admin Dashboard) — merges Supermarket + Restaurant items cleanly
   const [products, setProducts] = useState(() => {
     const saved = loadLS('tos_products', seedProducts);
-    const hasRestaurant = Array.isArray(saved) && saved.some((p) => p.category === 'restaurant' || p.isRestaurant);
-    if (!hasRestaurant) return [...restaurantMenu, ...(Array.isArray(saved) ? saved : seedProducts)];
-    return saved;
+    const nonRest = Array.isArray(saved)
+      ? saved.filter((p) => p.category !== 'restaurant' && !p.isRestaurant)
+      : seedProducts;
+    // Always merge latest restaurantMenu (unique real photos, isTopSelling=false) while keeping admin flag edits
+    const savedRestMap = new Map(
+      (Array.isArray(saved) ? saved : [])
+        .filter((p) => p.category === 'restaurant' || p.isRestaurant)
+        .map((p) => [p.id, p])
+    );
+    const mergedRest = restaurantMenu.map((item) => {
+      const prev = savedRestMap.get(item.id);
+      if (!prev) return item;
+      return {
+        ...item,
+        price: prev.price ?? item.price,
+        stock: prev.stock ?? item.stock,
+        isFeatured: prev.isFeatured ?? item.isFeatured ?? false,
+        isTopSelling: prev.isTopSelling === true && prev.photoSource === item.photoSource ? true : false,
+        isNewArrival: prev.isNewArrival ?? item.isNewArrival ?? false,
+      };
+    });
+    return [...mergedRest, ...nonRest];
   });
   // Tue/Fri Pizza Promo control: 'auto' (Tue=2, Fri=5), 'on' (force active), 'off' (force off)
   const [pizzaPromoMode, setPizzaPromoMode] = useState(() => loadLS('tos_pizza_promo_mode', 'auto'));
@@ -362,6 +381,13 @@ export function StoreProvider({ children }) {
     showToast('Product deleted');
   };
 
+  const toggleProductFlag = (id, flag) => {
+    setProducts((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, [flag]: !p[flag] } : p))
+    );
+    showToast('Product visibility updated!');
+  };
+
   const value = {
     products,
     setProducts,
@@ -406,6 +432,7 @@ export function StoreProvider({ children }) {
     logout,
     upsertProduct,
     deleteProduct,
+    toggleProductFlag,
     toast,
     showToast,
   };
