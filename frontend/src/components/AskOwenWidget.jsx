@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageSquare, X, Send, Sparkles, ExternalLink } from 'lucide-react';
+import { MessageSquare, MessageCircle, X, Send, Sparkles, ExternalLink } from 'lucide-react';
 import { API_BASE, buildWhatsappLink, formatUGX } from '../lib/constants';
 import { useStore } from '../context/StoreContext';
 
@@ -189,13 +189,25 @@ export default function AskOwenWidget() {
           </div>
         </div>
       ) : (
-        <button
-          onClick={() => setOpen(true)}
-          className="flex items-center gap-2 bg-[#F68B1E] hover:bg-[#E0780E] text-white font-bold px-4 py-3 rounded-full shadow-xl transition hover:scale-105 active:scale-95"
-        >
-          <MessageSquare className="w-5 h-5" />
-          <span className="text-sm">Ask Owen</span>
-        </button>
+        <div className="flex flex-col items-end gap-2.5">
+          <a
+            href={buildWhatsappLink('Hello Taata Owen Supermarket! I would like to place an order or ask a question.', settings.whatsapp)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="Chat on WhatsApp (+256703427192)"
+            className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white shadow-xl flex items-center justify-center transition hover:scale-110 active:scale-95"
+          >
+            <MessageCircle className="w-6 h-6 fill-white/15" />
+          </a>
+          <button
+            onClick={() => setOpen(true)}
+            className="flex items-center gap-2 bg-[#F68B1E] hover:bg-[#E0780E] text-white font-bold px-4 py-3 rounded-full shadow-xl transition hover:scale-105 active:scale-95"
+          >
+            <MessageSquare className="w-5 h-5" />
+            <span className="text-sm">Ask Owen</span>
+          </button>
+        </div>
       )}
     </div>
   );

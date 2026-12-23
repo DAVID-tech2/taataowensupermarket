@@ -3,8 +3,8 @@ export const API_BASE = import.meta.env.VITE_API_URL || '';
 export const STORE_INFO = {
   name: 'Taata Owen Supermarket',
   shortName: 'Taata Owen',
-  phone: import.meta.env.VITE_STORE_PHONE || '+256700000000',
-  whatsapp: import.meta.env.VITE_STORE_WHATSAPP || '256700000000',
+  phone: import.meta.env.VITE_STORE_PHONE || '+256703427192',
+  whatsapp: import.meta.env.VITE_STORE_WHATSAPP || '256703427192',
   location: 'Kampala & Mukono, Uganda',
   address: 'Plot 14, Jinja Road Highway, Mukono / Kampala',
   hours: 'Open Daily: 7:30 AM – 10:00 PM',

@@ -27,7 +27,13 @@ export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() => loadLS('tos_products', seedProducts));
   const [banners, setBanners] = useState(() => loadLS('tos_banners', DEFAULT_BANNERS));
   const [coupons, setCoupons] = useState(() => loadLS('tos_coupons', DEFAULT_COUPONS));
-  const [settings, setSettings] = useState(() => loadLS('tos_settings', STORE_INFO));
+  const [settings, setSettings] = useState(() => {
+    const saved = loadLS('tos_settings', STORE_INFO);
+    if (!saved || saved.phone === '+256700000000' || saved.whatsapp === '256700000000') {
+      return { ...STORE_INFO, ...saved, phone: STORE_INFO.phone, whatsapp: STORE_INFO.whatsapp };
+    }
+    return saved;
+  });
   const [flashSaleEndsAt, setFlashSaleEndsAt] = useState(() => {
     const saved = loadLS('tos_flash_end', null);
     if (saved && saved > Date.now()) return saved;
