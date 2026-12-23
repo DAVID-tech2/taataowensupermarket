@@ -50,7 +50,7 @@ export default function ProductShelf({
 
         <div
           ref={scrollerRef}
-          className="grid grid-flow-col auto-cols-[46%] sm:auto-cols-[31%] md:auto-cols-[23%] lg:auto-cols-[18.5%] gap-3 overflow-x-auto no-scrollbar pb-1"
+          className="grid grid-flow-col auto-cols-[44%] sm:auto-cols-[31%] md:auto-cols-[23%] lg:auto-cols-[18.5%] gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1"
         >
           {products.map((p) => (
             <ProductCard key={p.id} product={p} showStockBar={showStockBar} />

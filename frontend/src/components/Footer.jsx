@@ -21,9 +21,11 @@ export default function Footer() {
       <div className="bg-[#0F172A] border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#F68B1E] flex items-center justify-center text-white font-extrabold">
-              TO
-            </div>
+            <img
+              src="/logo.jpg"
+              alt="Taata Owen Supermarket"
+              className="w-11 h-11 rounded-xl object-cover ring-1 ring-white/20 shrink-0"
+            />
             <div>
               <h3 className="text-white font-bold text-sm sm:text-base">New to Taata Owen Supermarket?</h3>
               <p className="text-xs text-slate-400">Get weekly Kampala & Mukono grocery deals straight to your inbox.</p>

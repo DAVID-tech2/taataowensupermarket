@@ -33,9 +33,11 @@ export default function AccountPage() {
       <main className="max-w-md mx-auto px-4 py-10">
         <div className="bg-white rounded-2xl p-6 shadow-card border border-slate-100 space-y-4">
           <div className="text-center">
-            <div className="w-12 h-12 rounded-2xl bg-[#F68B1E] text-white font-extrabold flex items-center justify-center mx-auto mb-2">
-              TO
-            </div>
+            <img
+              src="/logo.jpg"
+              alt="Taata Owen Supermarket"
+              className="w-14 h-14 rounded-2xl object-cover mx-auto mb-2 shadow-sm ring-1 ring-slate-200"
+            />
             <h1 className="text-xl font-extrabold text-slate-900">
               {mode === 'login' ? 'Sign In to Taata Owen' : 'Create Your Account'}
             </h1>

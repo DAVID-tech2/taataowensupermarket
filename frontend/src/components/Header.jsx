@@ -81,25 +81,27 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main sticky header */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex items-center gap-3 md:gap-5">
+      {/* Main sticky header — Jumia mobile-first: Logo/Actions row 1, full-width Search row 2 on small phones */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 md:gap-5">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 shrink-0 group">
-          <div className="w-9 h-9 rounded-xl bg-[#F68B1E] flex items-center justify-center text-white font-extrabold text-sm shadow-sm group-hover:scale-105 transition">
-            TO
-          </div>
-          <div className="leading-tight hidden sm:block">
-            <div className="font-extrabold text-slate-900 text-base tracking-tight">
+        <Link to="/" className="flex items-center gap-2 shrink-0 group order-1">
+          <img
+            src="/logo.jpg"
+            alt="Taata Owen Supermarket"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-sm ring-1 ring-slate-200 group-hover:scale-105 transition"
+          />
+          <div className="leading-tight">
+            <div className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight">
               Taata Owen
             </div>
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#F68B1E]">
+            <div className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#F68B1E]">
               Supermarket
             </div>
           </div>
         </Link>
 
         {/* Pill search bar with live autocomplete */}
-        <div className="relative flex-1 max-w-2xl" ref={searchRef}>
+        <div className="relative w-full sm:w-auto sm:flex-1 max-w-2xl order-3 sm:order-2" ref={searchRef}>
           <form onSubmit={handleSearch} className="flex items-center bg-[#F5F7FA] border border-slate-300 rounded-full pl-3.5 pr-1 py-1 focus-within:border-[#F68B1E] focus-within:ring-2 focus-within:ring-[#F68B1E]/20 transition">
             <Search className="w-4 h-4 text-slate-400 shrink-0" />
             <input
@@ -111,7 +113,7 @@ export default function Header() {
               }}
               onFocus={() => setShowSuggest(true)}
               onBlur={() => setTimeout(() => setShowSuggest(false), 180)}
-              placeholder="Search products, brands (e.g. cooking oil, sugar, milk)..."
+              placeholder="Search products, brands..."
               className="flex-1 bg-transparent px-2.5 py-1.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 min-w-0"
             />
             <button
@@ -156,7 +158,7 @@ export default function Header() {
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0 order-2 sm:order-3">
           {/* Account Dropdown */}
           <div className="relative">
             <button
